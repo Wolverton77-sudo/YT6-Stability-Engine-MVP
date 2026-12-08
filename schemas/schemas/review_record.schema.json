@@ -1,0 +1,64 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "YT6 Review Record",
+  "description": "Canonical review artifact produced by the YT6 Evidence Reviewer.",
+
+  "type": "object",
+
+  "required": [
+    "review_id",
+    "run_id",
+    "task_id",
+    "reviewer_version",
+    "review_status",
+    "review_score",
+    "review_decision"
+  ],
+
+  "properties": {
+    "review_id": {
+      "type": "string"
+    },
+
+    "run_id": {
+      "type": "string"
+    },
+
+    "task_id": {
+      "type": "string"
+    },
+
+    "reviewer_version": {
+      "type": "string"
+    },
+
+    "review_status": {
+      "type": "string",
+      "enum": [
+        "COMPLETE",
+        "BLOCKED"
+      ]
+    },
+
+    "review_score": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 100
+    },
+
+    "review_decision": {
+      "type": "string",
+      "enum": [
+        "PASS",
+        "PARTIAL",
+        "FAIL"
+      ]
+    },
+
+    "review_notes": {
+      "type": "string"
+    }
+  },
+
+  "additionalProperties": false
+}
