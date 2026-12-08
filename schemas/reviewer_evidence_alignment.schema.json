@@ -1,0 +1,86 @@
+{
+"$schema": "https://json-schema.org/draft/2020-12/schema",
+ 
+"title": "YT6 Reviewer Evidence Alignment Contract",
+ 
+"description": "Shared contract between the YT6 Evidence Reviewer and YT6 Evidence Agent.",
+ 
+"type": "object",
+ 
+"required": [
+"review_id",
+"run_id",
+"task_id",
+"review_status",
+"review_decision",
+"review_notes"
+],
+ 
+"properties": {
+"review_id": {
+"type": "string"
+},
+ 
+"run_id": {
+"type": "string"
+},
+ 
+"task_id": {
+"type": "string"
+},
+ 
+"review_status": {
+"type": "string",
+"enum": [
+"COMPLETE",
+"BLOCKED"
+]
+},
+ 
+"review_decision": {
+"type": "string",
+"enum": [
+"PASS",
+"PARTIAL",
+"FAIL"
+]
+},
+ 
+"review_notes": {
+"type": "string"
+},
+ 
+"review_score": {
+"type": [
+"number",
+"null"
+],
+"minimum": 0,
+"maximum": 100
+},
+ 
+"timestamp_utc": {
+"type": [
+"string",
+"null"
+]
+},
+ 
+"runner_output": {
+"type": [
+"string",
+"null"
+]
+},
+ 
+"evidence_ready": {
+"type": "boolean"
+},
+ 
+"evidence_reason": {
+"type": "string"
+}
+},
+ 
+"additionalProperties": false
+}
