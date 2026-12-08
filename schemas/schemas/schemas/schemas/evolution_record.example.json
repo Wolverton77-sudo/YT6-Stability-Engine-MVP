@@ -1,0 +1,11 @@
+{
+"source_run": "RUN_012B",
+ 
+"lesson": "Evidence Agent requires review_score and evidence_ready before evidence generation succeeds.",
+ 
+"next_step": "Include review_score and evidence_ready in future evidence preparation workflows.",
+ 
+"confidence": "HIGH",
+ 
+"status": "ACTIVE"
+}
