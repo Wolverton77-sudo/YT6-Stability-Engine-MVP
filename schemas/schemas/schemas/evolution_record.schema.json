@@ -1,0 +1,50 @@
+{
+"$schema": "https://json-schema.org/draft/2020-12/schema",
+ 
+"title": "YT6 Evolution Record",
+ 
+"description": "Captures lessons learned and recommended next actions from validated evidence.",
+ 
+"type": "object",
+ 
+"required": [
+"source_run",
+"lesson",
+"next_step",
+"confidence"
+],
+ 
+"properties": {
+"source_run": {
+"type": "string"
+},
+ 
+"lesson": {
+"type": "string"
+},
+ 
+"next_step": {
+"type": "string"
+},
+ 
+"confidence": {
+"type": "string",
+"enum": [
+"LOW",
+"MEDIUM",
+"HIGH"
+]
+},
+ 
+"status": {
+"type": "string",
+"enum": [
+"ACTIVE",
+"COMPLETE",
+"ARCHIVED"
+]
+}
+},
+ 
+"additionalProperties": false
+}
