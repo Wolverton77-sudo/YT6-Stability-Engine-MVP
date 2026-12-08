@@ -1,0 +1,50 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "YT6 Feedback Record",
+  "description": "Canonical feedback artifact produced from benchmark review findings.",
+
+  "type": "object",
+
+  "required": [
+    "feedback_id",
+    "run_id",
+    "review_id",
+    "feedback_status",
+    "feedback_summary"
+  ],
+
+  "properties": {
+    "feedback_id": {
+      "type": "string"
+    },
+
+    "run_id": {
+      "type": "string"
+    },
+
+    "review_id": {
+      "type": "string"
+    },
+
+    "feedback_status": {
+      "type": "string",
+      "enum": [
+        "ACTIVE",
+        "ARCHIVED"
+      ]
+    },
+
+    "feedback_summary": {
+      "type": "string"
+    },
+
+    "improvement_recommendations": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  },
+
+  "additionalProperties": false
+}
