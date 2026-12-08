@@ -1,0 +1,9 @@
+{
+"scenario_id": "SCENARIO_001",
+"source_feedback_id": "INITIAL",
+"scenario_status": "READY",
+"scenario_description": "Validate automated scenario to runner artifact handoff.",
+"benchmark_category": "AUTOMATION"
+}
+
+That gives the Runner a re
