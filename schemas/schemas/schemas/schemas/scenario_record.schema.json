@@ -1,0 +1,43 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "YT6 Scenario Record",
+  "description": "Canonical scenario artifact used to initiate benchmark execution.",
+
+  "type": "object",
+
+  "required": [
+    "scenario_id",
+    "source_feedback_id",
+    "scenario_status",
+    "scenario_description"
+  ],
+
+  "properties": {
+    "scenario_id": {
+      "type": "string"
+    },
+
+    "source_feedback_id": {
+      "type": "string"
+    },
+
+    "scenario_status": {
+      "type": "string",
+      "enum": [
+        "READY",
+        "ACTIVE",
+        "ARCHIVED"
+      ]
+    },
+
+    "scenario_description": {
+      "type": "string"
+    },
+
+    "benchmark_category": {
+      "type": "string"
+    }
+  },
+
+  "additionalProperties": false
+}
