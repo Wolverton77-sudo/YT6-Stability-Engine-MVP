@@ -1,0 +1,50 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "YT6 Run Record",
+  "description": "Canonical benchmark execution artifact produced by the YT6 Benchmark Runner.",
+
+  "type": "object",
+
+  "required": [
+    "run_id",
+    "task_id",
+    "timestamp_utc",
+    "runner_version",
+    "execution_status",
+    "runner_output"
+  ],
+
+  "properties": {
+    "run_id": {
+      "type": "string"
+    },
+
+    "task_id": {
+      "type": "string"
+    },
+
+    "timestamp_utc": {
+      "type": "string",
+      "format": "date-time"
+    },
+
+    "runner_version": {
+      "type": "string"
+    },
+
+    "execution_status": {
+      "type": "string",
+      "enum": [
+        "COMPLETE",
+        "FAILED",
+        "BLOCKED"
+      ]
+    },
+
+    "runner_output": {
+      "type": "string"
+    }
+  },
+
+  "additionalProperties": false
+}
