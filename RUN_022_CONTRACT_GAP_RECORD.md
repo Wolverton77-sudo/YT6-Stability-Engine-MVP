@@ -85,3 +85,14 @@ The observed bottleneck currently exists at the Reviewer-to-Evidence boundary.
 Further validation is required before root cause can be considered confirmed.
 Status:
 OPEN
+Evidence Update
+Additional repository evidence reviewed after creation of this record.
+RUN_005, RUN_006, and RUN_007 each document successful Evidence Agent validation.
+In all reviewed successful executions, the Evidence Agent input is recorded as:
+Runner record plus reviewer record
+RUN_022 supplied a review artifact only.
+This difference represents the strongest evidence-supported explanation currently identified for the BLOCKED result observed during RUN_022.
+Status:
+SUPPORTED BY REPOSITORY EVIDENCE
+Confidence:
+High
