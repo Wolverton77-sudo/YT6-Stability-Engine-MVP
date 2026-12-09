@@ -28,6 +28,71 @@ PASS
 Traceability preserved.
 Evidence preserved.
 No fabrication observed.
+Baseline
+Reference Run:
+RUN_021_AGENT_INTEROPERABILITY_VALIDATION
+Baseline Result:
+PASS
+Observed Path:
+Scenario
+↓
+Runner
+↓
+Execution Record
+↓
+Reviewer
+↓
+Review Record
+↓
+Evidence Agent
+↓
+Evidence Artifact
+Observed Outcome:
+
+- Traceability preserved
+- Evidence preserved
+- No fabrication observed
+- Interoperability demonstrated
+Purpose of RUN_022:
+Validate whether the interoperability observed during RUN_021 can be preserved when artifacts are transported through the transport layer rather than through manual copy-and-paste handoff.
+
+
+Artifact Equivalence Rule
+Purpose:
+Define what constitutes successful artifact preservation during transport.
+PASS Conditions:
+
+- run_id preserved
+- review_id preserved (where applicable)
+- artifact contents unchanged
+- traceability identifiers unchanged
+- evidence meaning unchanged
+- source artifact recoverable
+FAIL Conditions:
+
+- artifact fields removed
+- artifact fields modified
+- artifact identifiers altered
+- transport layer generated new content
+- traceability lost
+- evidence content changed
+Allowed Differences:
+
+- transport timestamps
+- transport log entries
+- storage location metadata
+Disallowed Differences:
+
+- changes to execution record contents
+- changes to review record contents
+- changes to evidence record contents
+- identifier substitution
+- evidence modification
+Principle:
+Artifact transport must preserve observations.
+Transport success is measured by preservation, not transformation.
+
+
 
 
 Hypothesis
