@@ -2,7 +2,18 @@ Observation
 
 Expected Contract
 
+Observed 
 Observed Behaviour
+The artifact supplied during RUN_022 was a narrative review report.
+A schema-compliant review_record artifact was not observed during execution.
+The Evidence Agent returned:
+Status: BLOCKED
+Validation Status: INVALID
+Traceability Status: FAIL
+Evidence Created: FALSE
+This behaviour is consistent with contract validation failure.
+The observed failure occurred after successful artifact transport.
+
 
 Proposed Resolution
 Proposed Resolution
