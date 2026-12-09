@@ -27,6 +27,8 @@ Retrieval
 ↓
 Accumulation
 Each stage is validated through traceable artifacts and repeatable execution paths.
+YT6 Principles
+
 
 
 Observation-Driven Methodology
