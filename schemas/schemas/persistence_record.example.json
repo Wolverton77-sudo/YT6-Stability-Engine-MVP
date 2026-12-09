@@ -1,0 +1,17 @@
+{
+"persistence_id": "PERSISTENCE_001",
+ 
+"source_run": "RUN_012B",
+ 
+"lesson": "Evidence Agent requires review_score and evidence_ready before successful evidence generation.",
+ 
+"next_step": "Include review_score and evidence_ready by default within future evidence preparation workflows.",
+ 
+"confidence": "HIGH",
+ 
+"stored": true,
+ 
+"stored_timestamp": "2026-12-07T00:00:00Z",
+ 
+"status": "ACTIVE"
+}
