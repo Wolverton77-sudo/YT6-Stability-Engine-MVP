@@ -96,3 +96,23 @@ Evidence Agent Contract Gap Confirmed:
 YES / NO
 Further Investigation Required:
 YES / NO
+
+Test C
+Name
+Timestamp Present + Numeric Review Score
+Artifact
+run_id
+task_id
+timestamp = ISO-8601 value
+runner_output
+review_id
+review_status
+review_score = 4.6
+review_decision
+Expected Result
+If timestamp is the only blocking condition:
+Validation succeeds or progresses beyond prior failure state.
+If review_score formatting is also required:
+Validation behaviour differs from Test B.
+Purpose
+Isolate review_score formatting effects after timestamp requirements have been satisfied
