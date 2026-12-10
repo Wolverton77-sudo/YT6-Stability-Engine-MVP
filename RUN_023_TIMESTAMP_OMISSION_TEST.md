@@ -1,7 +1,7 @@
 
 RUN_023 Timestamp Omission Test
 Status
-PLANNED
+COMPLETE
 
 
 Purpose
@@ -23,9 +23,9 @@ for timestamp.
 
 
 Test Design
-Three validation submissions will be executed.
-The primary variable under investigation is timestamp availability.
-A secondary control evaluates review_score formatting after timestamp requirements have been satisfied.
+Three validation submissions were executed.
+The primary variable under investigation was timestamp availability.
+A secondary control evaluated review_score formatting after timestamp requirements had been satisfied.
 
 
 Test A
@@ -41,7 +41,7 @@ Artifact
 - review_status
 - review_score
 - review_decision
-Expected Result
+Result
 Status:
 BLOCKED
 Validation Status:
@@ -50,6 +50,8 @@ Traceability Status:
 FAIL
 Evidence Created:
 FALSE
+Observation
+The Evidence Agent treated NOT_RECORDED as a null-equivalent placeholder and failed validation.
 
 
 Test B
@@ -65,14 +67,25 @@ Artifact
 - review_status
 - review_score
 - review_decision
-Example
+Example:
 2026-12-07T11:00:00Z
-Expected Result
-If timestamp omission is the primary blocker:
+Result
 Status:
 SUCCESS
-or
-Validation progresses beyond timestamp validation.
+Validation Status:
+VALID
+Traceability Status:
+PASS
+Evidence Created:
+TRUE
+Audit Status:
+PASS
+Observation
+All eight required fields were accepted.
+The traceability chain was verified successfully.
+The record was accepted as a valid evidence artifact.
+Key Observation:
+Changing timestamp from NOT_RECORDED to a valid ISO-8601 value changed the Evidence Agent outcome from BLOCKED to SUCCESS.
 
 
 Test C
@@ -88,80 +101,46 @@ Artifact
 - review_status
 - review_score = 4.6
 - review_decision
-Expected Result
-If timestamp is the only blocking condition:
-Validation succeeds or progresses beyond the prior failure state.
-If review_score formatting is also required:
-Validation behaviour differs from Test B.
-Purpose
-Isolate review_score formatting effects after timestamp requirements have been satisfied.
-
-
-Success Criteria
-The difference between Test A, Test B, and Test C produces observable changes in Evidence Agent validation behaviour.
-
-
-Failure Criteria
-All tests return identical validation outcomes.
-
-
-Observation Record
-Test A Result
-Status:
-BLOCKED
-Validation Status:
-INVALID
-Traceability Status:
-FAIL
-Evidence Created:
-FALSE
-Reason:
-MISSING_REQUIRED_FIELD
-timestamp supplied as NOT_RECORDED.
-Key Observation:
-The record remained BLOCKED until a valid timestamp was supplied.
-
-
-Test B Result
+Result
 Status:
 SUCCESS
 Validation Status:
 VALID
 Traceability Status:
-PASS
+WARNING
 Evidence Created:
 TRUE
 Audit Status:
+NON_COMPLIANT
+Observation
+Changing review_score from the string value:
+4.6/5.0
+to the numeric value:
+4.6
+altered Evidence Agent behaviour.
+Comparison:
+Test B
+Audit Status:
 PASS
-Validation Detail:
-All eight required fields were present.
-Field Validation Results:
-run_id: PASS
-task_id: PASS
-timestamp: PASS
-runner_output: PASS
-review_id: PASS
-review_status: PASS
-review_score: PASS
-review_decision: PASS
-Traceability Chain:
-TASK_023 → RUN SCENARIO_023_RERUN_TEST → REVIEW REV-SCENARIO_023_RERUN_TEST-001 → EVIDENCE → INDEX
-Result:
-Verified end-to-end.
-Evidence Agent Findings:
-The run occurrence was temporally anchored by the supplied ISO-8601 timestamp.
-The traceability chain was verified successfully.
-The record was accepted as a valid evidence artifact.
-Preservation Note:
-review_score was accepted as supplied in the string format "4.6/5.0".
-No normalization or modification was performed.
-runner_output was preserved unchanged.
+Test C
+Audit Status:
+NON_COMPLIANT
+Observed Similarities:
+
+- Status = SUCCESS
+- Validation Status = VALID
+- Evidence Created = TRUE
 Key Observation:
-Changing timestamp from NOT_RECORDED to a valid ISO-8601 value changed the Evidence Agent outcome from BLOCKED to SUCCESS.
+review_score formatting did not prevent successful validation.
+However, review_score formatting altered downstream compliance assessment.
 
 
-Test C Result
-PENDING
+Results Summary
+Test	Timestamp	Review Score	Validation	Traceability	Evidence Created	Audit
+A	Missing	String	INVALID	FAIL	FALSE	BLOCKED
+B	Present	String	VALID	PASS	TRUE	PASS
+C	Present	Numeric	VALID	WARNING	TRUE	NON_COMPLIANT
+
 
 
 Confounds and Limitations
@@ -173,17 +152,45 @@ Observed outcomes should therefore be interpreted as Evidence Agent contract fin
 Investigation Risk:
 MEDIUM
 Reason:
-The validation artifacts used in this test are reconstructed from observed outputs rather than being the original artifacts generated during RUN_022.
+The validation artifacts used in this test were reconstructed from observed outputs rather than being the original artifacts generated during RUN_022.
+
+
+Findings
+Finding 001
+Timestamp is a required Evidence Agent contract field.
+Status:
+CONFIRMED
+Supporting Evidence:
+Test A failed.
+Test B succeeded.
+
+
+Finding 002
+Timestamp participates in traceability validation.
+Status:
+CONFIRMED
+Supporting Evidence:
+Traceability changed from FAIL to PASS when a valid timestamp was supplied.
+
+
+Finding 003
+review_score formatting influences downstream compliance assessment.
+Status:
+OBSERVED
+Supporting Evidence:
+Audit Status changed from PASS to NON_COMPLIANT when review_score changed from string format to numeric format.
 
 
 Conclusion
 Timestamp Dependency Confirmed:
 YES
 Review Score Format Dependency Confirmed:
-PENDING
+PARTIALLY OBSERVED
 Evidence Agent Contract Gap Confirmed:
 YES
 Further Investigation Required:
 YES
 Reason:
-Test C has not yet been executed
+The exact cause of the NON_COMPLIANT status observed during Test C has not yet been explained by the Evidence Agent.
+Recommended Next Action:
+Investigate why a numeric review_score altered compliance assessment while preserving successful validation.
