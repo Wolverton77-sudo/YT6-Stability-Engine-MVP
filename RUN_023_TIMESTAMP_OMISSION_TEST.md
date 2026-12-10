@@ -23,22 +23,24 @@ for timestamp.
 
 
 Test Design
-Two validation submissions will be executed.
-The only intentional difference will be the timestamp field.
+Three validation submissions will be executed.
+The primary variable under investigation is timestamp availability.
+A secondary control evaluates review_score formatting after timestamp requirements have been satisfied.
 
 
 Test A
 Name
 Timestamp Missing
 Artifact
-run_id
-task_id
-timestamp = NOT_RECORDED
-runner_output
-review_id
-review_status
-review_score
-review_decision
+
+- run_id
+- task_id
+- timestamp = NOT_RECORDED
+- runner_output
+- review_id
+- review_status
+- review_score
+- review_decision
 Expected Result
 Status:
 BLOCKED
@@ -54,15 +56,16 @@ Test B
 Name
 Timestamp Present
 Artifact
-run_id
-task_id
-timestamp = ISO-8601 value
-runner_output
-review_id
-review_status
-review_score
-review_decision
-Example:
+
+- run_id
+- task_id
+- timestamp = ISO-8601 value
+- runner_output
+- review_id
+- review_status
+- review_score
+- review_decision
+Example
 2026-12-07T11:00:00Z
 Expected Result
 If timestamp omission is the primary blocker:
@@ -72,47 +75,66 @@ or
 Validation progresses beyond timestamp validation.
 
 
+Test C
+Name
+Timestamp Present + Numeric Review Score
+Artifact
+
+- run_id
+- task_id
+- timestamp = ISO-8601 value
+- runner_output
+- review_id
+- review_status
+- review_score = 4.6
+- review_decision
+Expected Result
+If timestamp is the only blocking condition:
+Validation succeeds or progresses beyond the prior failure state.
+If review_score formatting is also required:
+Validation behaviour differs from Test B.
+Purpose
+Isolate review_score formatting effects after timestamp requirements have been satisfied.
+
+
 Success Criteria
-The difference between Test A and Test B produces a different Evidence Agent outcome.
+The difference between Test A, Test B, and Test C produces observable changes in Evidence Agent validation behaviour.
 
 
 Failure Criteria
-Both tests return the same validation result.
+All tests return identical validation outcomes.
 
 
 Observation Record
-Test A Result:
+Test A Result
 
 
-Test B Result:
+Test B Result
 
 
+Test C Result
+
+
+
+
+Confounds and Limitations
+This test evaluates Evidence Agent validation behaviour using manually constructed validation artifacts.
+The test does not reproduce the original RUN_022 artifacts.
+The test can confirm field dependencies and validation requirements within the Evidence Agent contract.
+The test cannot independently confirm the root cause of RUN_022 unless the original run artifact and review artifact are later compared against the validation results.
+Observed outcomes should therefore be interpreted as Evidence Agent contract findings rather than direct confirmation of the original RUN_022 failure mechanism.
+Investigation Risk:
+MEDIUM
+Reason:
+The validation artifacts used in this test are reconstructed from observed outputs rather than being the original artifacts generated during RUN_022.
 
 
 Conclusion
 Timestamp Dependency Confirmed:
 YES / NO
+Review Score Format Dependency Confirmed:
+YES / NO
 Evidence Agent Contract Gap Confirmed:
 YES / NO
 Further Investigation Required:
 YES / NO
-
-Test C
-Name
-Timestamp Present + Numeric Review Score
-Artifact
-run_id
-task_id
-timestamp = ISO-8601 value
-runner_output
-review_id
-review_status
-review_score = 4.6
-review_decision
-Expected Result
-If timestamp is the only blocking condition:
-Validation succeeds or progresses beyond prior failure state.
-If review_score formatting is also required:
-Validation behaviour differs from Test B.
-Purpose
-Isolate review_score formatting effects after timestamp requirements have been satisfied
