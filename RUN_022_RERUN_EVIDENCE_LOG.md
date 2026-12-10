@@ -109,6 +109,9 @@ The review artifact generated during Observation 004.
 This artifact exists immediately before the first observed failure and therefore represents the highest-value artifact for future investigation.
 
 The exact contents of the review artifact remain unknown based on currently available repository evidence.
+Investigation Priority:
+HIGH
+
 
 ---
 
