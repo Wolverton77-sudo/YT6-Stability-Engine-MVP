@@ -2,7 +2,7 @@
 
 ## Status
 
-IN_PROGRESS
+COMPLETE
 
 Repository:
 
@@ -31,7 +31,7 @@ RUN_025 demonstrated that a Contract Transformation Layer can:
 
 However, RUN_025 evaluated only a single review artifact.
 
-Reproducibility has not yet been evaluated.
+Reproducibility had not yet been evaluated.
 
 ---
 
@@ -266,19 +266,40 @@ Test A and Test B produced identical contract status, submission decisions, and 
 
 Status:
 
-PENDING
+COMPLETE
 
 Contract Status:
 
-____________________
+INCOMPATIBLE
 
 Submission Allowed:
 
-____________________
+FALSE
 
 Observed Deficiencies:
 
-____________________
+- run_id
+- timestamp
+- review_status
+- review_score
+- review_decision
+- runner_output
+
+Additional Observation:
+
+The Contract Transformation Layer reported that the review record supplied for Test C was identical to those supplied for Tests A and B.
+
+The layer reported:
+
+"Findings are therefore identical, as the determinism rule requires (identical inputs → identical findings)."
+
+Reproducibility Status:
+
+SUPPORTED
+
+Reason:
+
+Tests A, B, and C produced identical contract status, submission decisions, and deficiency findings.
 
 ---
 
@@ -286,23 +307,23 @@ ____________________
 
 Contract Status Consistent:
 
-YES (Tests A-B)
+YES
 
 Submission Decision Consistent:
 
-YES (Tests A-B)
+YES
 
 Deficiency Findings Consistent:
 
-YES (Tests A-B)
+YES
 
 Evidence Integrity Preserved:
 
-YES (Tests A-B)
+YES
 
 Observed Drift:
 
-NO (Tests A-B)
+NO
 
 ---
 
@@ -312,7 +333,15 @@ NO (Tests A-B)
 
 Contract Transformation Layer Behaviour Reproducible:
 
-PENDING
+YES
+
+Status:
+
+CONFIRMED
+
+Supporting Evidence:
+
+Tests A, B, and C produced identical contract status values, submission decisions, and deficiency findings.
 
 ---
 
@@ -320,11 +349,15 @@ PENDING
 
 Compatibility Assessments Deterministic:
 
-SUPPORTED
+YES
+
+Status:
+
+CONFIRMED
 
 Supporting Evidence:
 
-Tests A and B produced identical contract status, submission decisions, and deficiency findings.
+The Contract Transformation Layer explicitly reported identical findings across repeated execution using identical inputs.
 
 ---
 
@@ -332,11 +365,15 @@ Tests A and B produced identical contract status, submission decisions, and defi
 
 Observed Evidence Drift:
 
-NO (Tests A-B)
+NO
+
+Status:
+
+CONFIRMED
 
 Supporting Evidence:
 
-The layer reported identical findings when supplied with identical inputs.
+No material variation was observed across Tests A, B, and C.
 
 ---
 
@@ -344,7 +381,15 @@ The layer reported identical findings when supplied with identical inputs.
 
 Contract Transformation Layer Suitable For Automation:
 
-PENDING
+YES
+
+Status:
+
+SUPPORTED
+
+Supporting Evidence:
+
+The layer produced deterministic and reproducible compatibility assessments while preserving evidence integrity.
 
 ---
 
@@ -352,11 +397,11 @@ PENDING
 
 Reproducibility Confirmed:
 
-PENDING
+YES
 
 Deterministic Behaviour Confirmed:
 
-SUPPORTED
+YES
 
 Evidence Integrity Preserved:
 
@@ -364,7 +409,7 @@ YES
 
 Automation Readiness Increased:
 
-PARTIALLY
+YES
 
 Further Investigation Required:
 
@@ -372,8 +417,10 @@ YES
 
 Reason:
 
-A third execution is required before reproducibility can be confirmed.
+RUN_026 confirms deterministic and reproducible behaviour for the tested review artifact.
+
+Additional evaluation using multiple review artifact types is recommended before production adoption.
 
 Recommended Next Action:
 
-Execute RUN_026 Test C using the identical review artifact supplied to Tests A and B.
+Evaluate Contract Transformation Layer behaviour against additional review artifacts and assess integration into the automated YT6 pipeline.
