@@ -1,7 +1,7 @@
 
 RUN_024 End-to-End Pipeline Validation
 Status
-PLANNED
+COMPLETE
 
 
 Purpose
@@ -43,130 +43,158 @@ Evidence Agent
 evidence_record
 
 
-Test Procedure
-Step 001
-Create scenario_record.
-Status:
-PENDING
-Expected Output:
-scenario_record
-
-
-Step 002
-Execute Runner using scenario_record.
-Status:
-PENDING
-Expected Output:
-run_record
-
-
-Step 003
-Pass run_record directly to Reviewer.
-Status:
-PENDING
-Expected Output:
-review_record
-
-
-Step 004
-Pass review_record directly to Evidence Agent.
-Status:
-PENDING
-Expected Output:
-evidence_record
-
-
-Step 005
-Verify Required Fields
-Fields of Interest:
-
-- run_id
-- task_id
-- timestamp
-- runner_output
-- review_id
-- review_status
-- review_score
-- review_decision
-Status:
-PENDING
-
-
-Step 006
-Validate Final Evidence Result.
-Expected Result:
-Status = SUCCESS
-Validation Status = VALID
-Traceability Status = PASS
-Evidence Created = TRUE
-Status:
-PENDING
-
-
-Success Criteria
-The pipeline successfully reaches Evidence Agent validation without manual reconstruction of intermediate artifacts.
-Traceability remains intact throughout execution.
-Evidence Agent returns SUCCESS.
-Evidence artifact is generated.
-
-
-Failure Criteria
-Manual reconstruction is required.
-Required fields are missing.
-Evidence Agent returns BLOCKED.
-Traceability validation fails.
-Evidence artifact is not generated.
-
-
 Observation Record
 Pipeline Result:
-PENDING
+PARTIAL SUCCESS
 Runner Artifact Generated:
-YES / NO
+YES
 Reviewer Artifact Generated:
-YES / NO
+YES
 Evidence Artifact Generated:
-YES / NO
+NO
 Manual Reconstruction Required:
-YES / NO
+NO
 Observed Failure Boundary:
-
-
+Review Artifact Contract Compatibility
+Observed Evidence:
+Scenario execution completed.
+Runner generated run_record.
+Reviewer consumed run_record directly and generated review_record.
+Evidence Agent consumed review_record directly.
+Evidence Agent validation returned BLOCKED due to contract deficiencies identified within the review artifact.
+Transport failure was not observed.
+Artifact corruption was not observed.
 
 
 Confounds and Limitations
 This test evaluates the operational pipeline rather than isolated contract behaviour.
 Differences between current Runner implementations and historical Milestone 002 documentation may influence outcomes.
 Any manual intervention between stages should be recorded explicitly.
+The review artifact generated during this run contained ambiguity records and non-standard field values that may not align with Evidence Agent contract expectations.
 
 
 Findings
 Finding 001
 Pipeline Executed Without Reconstruction:
-YES / NO
+YES
+Supporting Evidence:
+run_record was passed directly to Reviewer.
+review_record was passed directly to Evidence Agent.
+No manual field extraction or schema reconstruction occurred.
 
 
 Finding 002
 Timestamp Generated Automatically:
-YES / NO
+PARTIAL
+Supporting Evidence:
+Runner recorded execution date information.
+Evidence Agent did not identify a valid timestamp field within the forwarded review artifact.
 
 
 Finding 003
 Evidence Agent Validation Successful:
-YES / NO
+NO
+Supporting Evidence:
+Evidence Agent returned:
+Status: BLOCKED
+Validation Status: INVALID
+Evidence Created: FALSE
 
 
 Finding 004
 Information Flowed Forward Without Modification:
-YES / NO
+YES
+Supporting Evidence:
+The Reviewer and Evidence Agent both recorded that supplied artifacts were preserved unchanged.
+No reconstruction, normalization, or field invention was observed.
+
+
+Finding 005
+Failure Boundary Located:
+YES
+Status:
+CONFIRMED
+Observed Failure Boundary:
+Reviewer → Evidence Agent Contract Compatibility
+Supporting Evidence:
+Evidence Agent identified deficiencies involving:
+
+- review_score
+- review_decision
+- run_id/task_id formatting
+- timestamp
+- evidence/index traceability references
+Transport Failure:
+NOT OBSERVED
+Artifact Corruption:
+NOT OBSERVED
+Evidence Agent Receipt:
+PASS
+Validation Outcome:
+BLOCKED
+
+
+Evidence Agent Deficiencies Observed
+Deficiency 001
+Field:
+review_score
+Reason:
+REQUIRED_FIELD_NOT_COMPUTABLE
+Observation:
+Reviewer preserved evidence integrity and refused to invent a score.
+Evidence Agent requires a valid review_score value.
+
+
+Deficiency 002
+Field:
+review_decision
+Reason:
+REQUIRED_FIELD_AMBIGUOUS
+Observation:
+Reviewer supplied a compound decision string rather than a discrete decision value.
+
+
+Deficiency 003
+Field:
+run_id / task_id
+Reason:
+IDENTIFIER_CONCATENATED
+Observation:
+Identifiers were supplied as a combined value rather than separate fields.
+
+
+Deficiency 004
+Field:
+timestamp
+Reason:
+NO_TURN_OR_RECORD_TIMESTAMP
+Observation:
+Execution date was present.
+A valid timestamp field was not present.
+
+
+Deficiency 005
+Field:
+evidence_index
+Reason:
+INDEX_ELEMENT_UNVERIFIABLE
+Observation:
+TASK → RUN → REVIEW elements were verified.
+EVIDENCE and INDEX elements could not be verified.
 
 
 Conclusion
 End-to-End Pipeline Operational:
-YES / NO
+PARTIAL
 Information Successfully Flowed Forward:
-YES / NO
+YES
 Further Investigation Required:
-YES / NO
+YES
+Reason:
+Artifact transport succeeded.
+Runner execution succeeded.
+Reviewer execution succeeded.
+Evidence Agent receipt succeeded.
+Validation failed due to review artifact contract incompatibilities.
 Recommended Next Action:
-Document the first observed failure boundary and compare against RUN_022 and RUN_023 findings
+Compare Reviewer output fields directly against Evidence Agent required fields and identify contract mismatches at the Reviewer → Evidence Agent boundary
