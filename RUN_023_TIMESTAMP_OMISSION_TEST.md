@@ -178,7 +178,9 @@ review_score formatting influences downstream compliance assessment.
 Status:
 OBSERVED
 Supporting Evidence:
-Audit Status changed from PASS to NON_COMPLIANT when review_score changed from string format to numeric format.
+Audit Status changed from PASS to NON_COMPLIANT when review_score changed from string format to numeric format.Confidence:
+
+MEDIUM
 
 
 Conclusion
