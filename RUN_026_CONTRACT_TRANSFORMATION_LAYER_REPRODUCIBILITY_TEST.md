@@ -2,7 +2,7 @@
 
 ## Status
 
-PLANNED
+IN_PROGRESS
 
 Repository:
 
@@ -172,19 +172,49 @@ Evidence-preservation behaviour changes.
 
 Status:
 
-PENDING
+COMPLETE
 
 Contract Status:
 
-____________________
+INCOMPATIBLE
 
 Submission Allowed:
 
-____________________
+FALSE
 
 Observed Deficiencies:
 
-____________________
+- run_id
+- timestamp
+- review_status
+- review_score
+- review_decision
+- runner_output
+
+Additional Observation:
+
+The Contract Transformation Layer reported that the supplied RUN_026 artifact was not byte-identical to the RUN_025 artifact.
+
+Observed differences included:
+
+- condensed ambiguity records
+- condensed deficiency records
+- missing configuration block
+- missing previous feedback reference
+- missing next recommended action
+
+The layer preserved the supplied artifact and performed no reconciliation.
+
+Reproducibility Status:
+PENDING
+
+
+
+Reason:
+
+Strict reproducibility requires identical inputs.
+
+The layer observed differences between supplied artifacts.
 
 ---
 
