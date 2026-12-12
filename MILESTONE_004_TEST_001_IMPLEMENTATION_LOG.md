@@ -954,7 +954,7 @@ Evidence Status:
 
 CAPTURED
 
-D## Entry 023
+## Entry 023
 
 Date:
 
@@ -985,6 +985,42 @@ PASS
 Impact:
 
 Live implementation evidence confirms that workflow definitions can be constructed successfully using the workflow decorator.
+
+Evidence Status:
+
+CAPTURED
+
+## Entry 026
+
+Date:
+
+2026-12-11
+
+Activity:
+
+Workflow Build Verification
+
+Observation:
+
+The workflow definition was built and the resulting object type was inspected.
+
+Commands Executed:
+
+workflow_instance = test_workflow.build()
+
+type(workflow_instance)
+
+Observed Result:
+
+<class 'agent_framework._workflows._functional.FunctionalWorkflow'>
+
+Result:
+
+PASS
+
+Impact:
+
+Live implementation evidence confirms that a FunctionalWorkflowDefinition can be built into a FunctionalWorkflow instance within the installed Agent Framework environment.
 
 Evidence Status:
 
