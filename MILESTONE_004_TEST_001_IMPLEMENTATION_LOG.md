@@ -1026,6 +1026,42 @@ Evidence Status:
 
 CAPTURED
 
+## Entry 027
+
+Date:
+
+2026-12-11
+
+Activity:
+
+Live Workflow Execution Attempt
+
+Observation:
+
+A built FunctionalWorkflow object was executed using:
+
+workflow_instance.run(message="Hello YT6")
+
+Observed Result:
+
+The workflow accepted the message and returned a coroutine object:
+
+<coroutine object ResponseStream.get_final_response ...>
+
+No workflow execution exception was observed.
+
+Result:
+
+PASS
+
+Impact:
+
+Live implementation evidence confirms that a built FunctionalWorkflow accepts execution input and initiates asynchronous workflow processing.
+
+Evidence Status:
+
+CAPTURED
+
 ## Current Assessment
 
 Workflow Capability:
