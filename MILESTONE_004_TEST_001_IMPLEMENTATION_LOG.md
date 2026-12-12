@@ -757,6 +757,48 @@ Evidence Status:
 
 CAPTURED
 
+## Entry 021
+
+Date:
+
+2026-12-11
+
+Activity:
+
+FunctionalWorkflow Method Discovery
+
+Observation:
+
+FunctionalWorkflow class inspected within the installed Agent Framework environment.
+
+Command Executed:
+
+dir(agent_framework.FunctionalWorkflow)
+
+Observed Result:
+
+Workflow execution and lifecycle methods identified including:
+
+- run
+- as_agent
+- _execute
+- _run_core
+- _validate_run_params
+- _build_checkpoint
+- _save_checkpoint
+
+Result:
+
+PASS
+
+Impact:
+
+Live implementation evidence confirms that executable workflow objects expose workflow execution capabilities and checkpoint support within the installed Agent Framework environment.
+
+Evidence Status:
+
+CAPTURED
+
 ## Current Assessment
 
 Workflow Capability:
