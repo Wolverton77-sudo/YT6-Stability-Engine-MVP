@@ -920,6 +920,40 @@ Evidence Status:
 
 CAPTURED
 
+## Entry 025
+
+Date:
+
+2026-12-11
+
+Activity:
+
+Live Workflow Build Demonstration
+
+Observation:
+
+A FunctionalWorkflowDefinition object was built into a FunctionalWorkflow instance.
+
+Command Executed:
+
+workflow_instance = test_workflow.build()
+
+Observed Result:
+
+Build completed successfully and returned to the Python prompt without error.
+
+Result:
+
+PASS
+
+Impact:
+
+Live implementation evidence confirms that workflow definitions can be successfully built into executable workflow objects within the installed Agent Framework environment.
+
+Evidence Status:
+
+CAPTURED
+
 D## Entry 023
 
 Date:
