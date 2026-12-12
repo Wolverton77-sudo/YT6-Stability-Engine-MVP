@@ -477,7 +477,16 @@ PARTIAL
 
 - 
 - Live workflow construction not yet demonstrated
-:
+:Current Blockers
+
+Unresolved:
+
+- Live workflow construction not yet demonstrated
+- Live workflow execution not yet demonstrated
+- Live transport reduction demonstration not yet demonstrated
+- Live traceability preservation demonstration not yet demonstrated
+- Live evidence preservation demonstration not yet demonstrated
+
 - Live workflow execution not yet demonstrated
 - Live transport reduction demonstration not yet demonstrated
 - Live traceability preservation demonstration not yet demonstrated
