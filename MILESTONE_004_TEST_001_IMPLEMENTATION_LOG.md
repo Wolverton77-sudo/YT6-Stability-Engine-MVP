@@ -1027,6 +1027,48 @@ Evidence Status:
 
 CAPTURED
 
+## Entry 028
+
+Date:
+
+2026-12-11
+
+Activity:
+
+Workflow Execution Concurrency Verification
+
+Observation:
+
+A workflow execution was initiated using:
+
+workflow_instance.run(message="Hello YT6")
+
+A subsequent execution attempt using:
+
+asyncio.run(workflow_instance.run(message="Hello YT6"))
+
+returned:
+
+RuntimeError:
+Workflow is already running.
+Concurrent executions are not allowed.
+
+Observed Result:
+
+The framework blocked concurrent workflow execution.
+
+Result:
+
+PASS
+
+Impact:
+
+Live implementation evidence confirms that FunctionalWorkflow instances enforce execution-state protection and reject concurrent execution attempts while already running.
+
+Evidence Status:
+
+CAPTURED
+
 ## Current Assessment
 
 Workflow Capability:
