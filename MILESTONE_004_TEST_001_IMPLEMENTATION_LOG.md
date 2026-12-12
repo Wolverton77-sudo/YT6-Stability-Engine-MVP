@@ -799,6 +799,49 @@ Evidence Status:
 
 CAPTURED
 
+## Entry 022
+
+Date:
+
+2026-12-11
+
+Activity:
+
+Workflow Run Interface Discovery
+
+Observation:
+
+Workflow run() documentation inspected within the installed Agent Framework environment.
+
+Command Executed:
+
+help(agent_framework.FunctionalWorkflow.run)
+
+Observed Result:
+
+The run() interface accepts workflow input via:
+
+- message
+- responses
+- checkpoint_id
+
+The method returns either:
+
+- WorkflowRunResult
+- ResponseStream
+
+Result:
+
+PASS
+
+Impact:
+
+Live implementation evidence confirms that executable workflow objects expose a runnable execution interface capable of accepting workflow input and producing workflow results.
+
+Evidence Status:
+
+CAPTURED
+
 ## Current Assessment
 
 Workflow Capability:
