@@ -1069,6 +1069,31 @@ Evidence Status:
 
 CAPTURED
 
+Activity:
+
+Workflow Run Documentation Verification
+
+Command:
+
+help(workflow_instance.run)
+
+Observed Result:
+
+run() accepts workflow input through:
+
+- message
+- responses
+- checkpoint_id
+
+run() returns:
+
+- WorkflowRunResult
+- ResponseStream
+
+Result:
+
+PASS
+
 ## Current Assessment
 
 Workflow Capability:
