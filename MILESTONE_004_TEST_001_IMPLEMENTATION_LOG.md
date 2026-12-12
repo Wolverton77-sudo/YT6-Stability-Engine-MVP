@@ -470,7 +470,43 @@ Evidence supports progression from installation validation toward workflow const
 Evidence Status:
 
 CAPTURED
+## Entry 013
 
+Date:
+
+2026-12-11
+
+Activity:
+
+Workflow Interface Discovery
+
+Observation:
+
+Workflow help information reviewed using:
+
+help(agent_framework.workflow)
+
+Observed Result:
+
+The framework exposes a workflow decorator capable of creating FunctionalWorkflowDefinition instances.
+
+Documentation indicates:
+
+- Workflow definitions can be created.
+- Functional workflows can be built.
+- build() converts definitions into executable workflow objects.
+
+Result:
+
+PASS
+
+Impact:
+
+Live implementation evidence confirms workflow construction interfaces are present within the installed Agent Framework environment.
+
+Evidence Status:
+
+CAPTURED
 ## Current Assessment
 
 Workflow Capability:
