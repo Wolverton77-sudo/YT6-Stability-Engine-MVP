@@ -719,6 +719,44 @@ Evidence Status:
 
 CAPTURED
 
+## Entry 020
+
+Date:
+
+2026-12-11
+
+Activity:
+
+FunctionalWorkflow Object Discovery
+
+Observation:
+
+FunctionalWorkflow object inspected within the installed Agent Framework environment.
+
+Command Executed:
+
+agent_framework.FunctionalWorkflow
+
+Observed Result:
+
+<class 'agent_framework._workflows._functional.FunctionalWorkflow'>
+
+Result:
+
+PASS
+
+Impact:
+
+The FunctionalWorkflow class is present and accessible within the implementation environment.
+
+Live implementation evidence confirms the complete workflow construction chain:
+
+workflow → FunctionalWorkflowDefinition → build() → FunctionalWorkflow
+
+Evidence Status:
+
+CAPTURED
+
 ## Current Assessment
 
 Workflow Capability:
