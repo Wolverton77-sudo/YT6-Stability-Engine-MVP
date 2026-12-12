@@ -954,41 +954,6 @@ Evidence Status:
 
 CAPTURED
 
-## Entry 023
-
-Date:
-
-2026-12-11
-
-Activity:
-
-Minimal Workflow Definition Construction
-
-Observation:
-
-A workflow-decorated asynchronous function was created successfully within the installed Agent Framework environment.
-
-Command Executed:
-
-@agent_framework.workflow
-async def test_workflow(message):
-    return f"Received: {message}"
-
-Observed Result:
-
-Definition accepted without error and returned to the Python prompt.
-
-Result:
-
-PASS
-
-Impact:
-
-Live implementation evidence confirms that workflow definitions can be constructed successfully using the workflow decorator.
-
-Evidence Status:
-
-CAPTURED
 
 ## Entry 026
 
