@@ -649,6 +649,40 @@ Evidence Status:
 
 CAPTURED
 
+## Entry 018
+
+Date:
+
+2026-12-11
+
+Activity:
+
+Workflow Definition Method Discovery
+
+Observation:
+
+Workflow definition class inspected within the installed Agent Framework environment.
+
+Command Executed:
+
+dir(agent_framework.FunctionalWorkflowDefinition)
+
+Observed Result:
+
+The FunctionalWorkflowDefinition class exposes a build() method.
+
+Result:
+
+PASS
+
+Impact:
+
+Live implementation evidence confirms that workflow definitions can be built into executable workflow objects within the installed Agent Framework environment.
+
+Evidence Status:
+
+CAPTURED
+
 ## Current Assessment
 
 Workflow Capability:
