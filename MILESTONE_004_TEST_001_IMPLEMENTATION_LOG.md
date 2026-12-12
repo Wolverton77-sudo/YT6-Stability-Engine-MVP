@@ -613,6 +613,42 @@ Evidence Status:
 
 CAPTURED
 
+## Entry 017
+
+Date:
+
+2026-12-11
+
+Activity:
+
+Workflow Definition Object Discovery
+
+Observation:
+
+Workflow definition object inspected within the installed Agent Framework environment.
+
+Command Executed:
+
+agent_framework.FunctionalWorkflowDefinition
+
+Observed Result:
+
+<class 'agent_framework._workflows._functional.FunctionalWorkflowDefinition'>
+
+Result:
+
+PASS
+
+Impact:
+
+The FunctionalWorkflowDefinition class is present and accessible within the implementation environment.
+
+Evidence supports progression toward practical workflow construction using framework-defined workflow objects.
+
+Evidence Status:
+
+CAPTURED
+
 ## Current Assessment
 
 Workflow Capability:
