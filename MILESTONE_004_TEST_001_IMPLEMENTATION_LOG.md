@@ -477,7 +477,7 @@ PARTIAL
 
 - 
 - Live workflow construction not yet demonstrated
-Unresolved: Agent Framework package not installed in active Python environment:
+:
 - Live workflow execution not yet demonstrated
 - Live transport reduction demonstration not yet demonstrated
 - Live traceability preservation demonstration not yet demonstrated
