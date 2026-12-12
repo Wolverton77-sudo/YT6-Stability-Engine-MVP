@@ -842,6 +842,48 @@ Evidence Status:
 
 CAPTURE
 
+## Entry 023
+
+Date:
+
+2026-12-11
+
+Activity:
+
+Live Workflow Definition Construction
+
+Observation:
+
+A workflow-decorated asynchronous function was created successfully within the installed Agent Framework environment.
+
+Command Executed:
+
+@agent_framework.workflow
+async def test_workflow(message):
+    return f"Received: {message}"
+
+Observed Result:
+
+Definition accepted successfully.
+
+Experimental warning displayed:
+
+[FUNCTIONAL_WORKFLOWS] workflow is experimental and may change or be removed in future versions without notice.
+
+No execution errors observed.
+
+Result:
+
+PASS
+
+Impact:
+
+Live implementation evidence confirms successful creation of a workflow definition using the Agent Framework workflow decorator.
+
+Evidence Status:
+
+CAPTURED
+
 D## Entry 023
 
 Date:
