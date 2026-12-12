@@ -577,6 +577,40 @@ Evidence supports progression toward practical workflow construction.
 
 Evidence Status:
 
+CAPTURE
+
+D## Entry 016
+
+Date:
+
+2026-12-11
+
+Activity:
+
+Workflow Method Discovery
+
+Observation:
+
+Workflow function attributes inspected using:
+
+dir(agent_framework.workflow)
+
+Observed Result:
+
+The workflow object exposes standard Python function attributes only.
+
+No direct workflow construction methods were exposed on the workflow decorator itself.
+
+Result:
+
+PASS
+
+Impact:
+
+Evidence suggests the workflow decorator generates a FunctionalWorkflowDefinition object, and workflow construction methods are likely exposed on that generated definition rather than on the decorator function itself.
+
+Evidence Status:
+
 CAPTURED
 
 ## Current Assessment
