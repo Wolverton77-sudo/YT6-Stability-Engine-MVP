@@ -363,6 +363,40 @@ Evidence Status:
 
 CAPTURED
 
+## Entry 036
+
+Date:
+
+2026-12-11
+
+Activity:
+
+Traceable Workflow Definition Verification
+
+Observation:
+
+A workflow containing a traceability identifier was created and inspected.
+
+Command Executed:
+
+type(traceable_workflow)
+
+Observed Result:
+
+<class 'agent_framework._workflows._functional.FunctionalWorkflowDefinition'>
+
+Result:
+
+PASS
+
+Impact:
+
+Live implementation evidence confirms successful creation of a workflow definition intended to support traceability preservation testing.
+
+Evidence Status:
+
+CAPTURED
+
 
 ---
 
