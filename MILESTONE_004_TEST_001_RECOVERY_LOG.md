@@ -408,7 +408,7 @@ Unresolved:
 
 - Live transport reduction demonstration not yet demonstrated
 - Live traceability preservation demonstration not yet demonstrated
-- Live evidence preservation demonstration not yet demonstrated
+- 
 
 ---
 
