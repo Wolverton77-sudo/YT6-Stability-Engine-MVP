@@ -17,6 +17,6 @@ evidence_artifact = {
 }
 
 result = evidence_artifact
-print(result)
+
 print(result)
 
