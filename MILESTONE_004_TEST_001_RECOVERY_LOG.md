@@ -450,7 +450,29 @@ Reason:
 Runner–Reviewer–Evidence workflow definition construction has been successfully demonstrated.
 
 The next step is to verify that the workflow can be built into an executable FunctionalWorkflow instance.
+## Next Objective
 
+Demonstrate traceability preservation across Runner, Reviewer and Evidence stages.
+
+Implementation Action:
+
+Create a trace_id at the Runner stage.
+
+Pass the trace_id unchanged through:
+
+Runner
+↓
+Reviewer
+↓
+Evidence
+
+Execute the workflow and capture the returned artifact.
+
+Reason:
+
+Workflow execution and evidence preservation have been successfully demonstrated.
+
+The next step is to verify that traceability information can move through all workflow stages without modification.
 ---
 
 ## Status
