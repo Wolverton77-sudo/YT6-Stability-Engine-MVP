@@ -35,3 +35,7 @@ The first traceability component required for TEST_002 has been implemented.
 Evidence Status:
 
 CAPTURED
+
+runner_artifact = {
+    "trace_id": TRACE_ID
+}
