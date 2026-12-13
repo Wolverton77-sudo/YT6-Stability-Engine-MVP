@@ -44,6 +44,6 @@ runner_artifact = {
 }evidence_artifact = {
     "trace_id": TRACE_ID,
     "source_review": reviewer_artifact
-}
+}result = evidence_artifact
 
 
