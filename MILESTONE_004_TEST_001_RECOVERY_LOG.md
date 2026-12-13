@@ -342,8 +342,6 @@ Evidence now confirms:
 
 ---
 
-## Next Objective
-
 Demonstrate Runner–Reviewer–Evidence workflow build verification.
 
 Implementation Action:
