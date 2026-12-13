@@ -38,4 +38,9 @@ CAPTURED
 
 runner_artifact = {
     "trace_id": TRACE_ID
+}reviewer_artifact = {
+    "trace_id": TRACE_ID,
+    "reviewed_artifact": runner_artifact
 }
+
+
