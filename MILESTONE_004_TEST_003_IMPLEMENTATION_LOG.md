@@ -100,3 +100,10 @@ The Runner stage successfully participated in workflow execution and returned th
 
 Evidence Status:
 CAPTURED
+
+## Verified Result
+
+[WorkflowEvent(type='output',
+ executor_id='runner_workflow',
+ data={'trace_id': 'TRACE_001',
+       'runner_status': 'COMPLETE'})]
