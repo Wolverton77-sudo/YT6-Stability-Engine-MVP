@@ -299,3 +299,39 @@ The local environment successfully accepted a TEST_002 Agent Framework workflow 
 Evidence Status:
 
 CAPTURED
+
+## Entry 008
+
+Date:
+
+2026-12-11
+
+Activity:
+
+Minimal Agent Framework Workflow Definition
+
+Observation:
+
+A minimal Agent Framework workflow was defined successfully using the workflow decorator.
+
+Observed Definition:
+
+@agent_framework.workflow
+async def traceable_workflow():
+    return "TRACE_001"
+
+Observed Result:
+
+The workflow definition was accepted and Python returned to the prompt without error.
+
+Result:
+
+PASS
+
+Impact:
+
+The local environment successfully accepted a TEST_002 Agent Framework workflow definition.
+
+Evidence Status:
+
+CAPTURED
