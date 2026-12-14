@@ -672,3 +672,47 @@ The workflow accepted input and progressed to asynchronous execution processing.
 Evidence Status:
 
 CAPTURED
+
+## Entry 016
+
+Date:
+2026-12-11
+
+Activity:
+Workflow Contract Investigation
+
+Observation:
+Coroutine execution progressed to workflow validation and exposed a contract mismatch between the runtime execution requirements and the workflow definition.
+
+Verified Evidence:
+
+inspect.signature(traceable_workflow._func)
+
+Observed Result:
+
+<Signature ()>
+
+Observed Execution Error:
+
+ValueError: @workflow function 'traceable_workflow' has no non-RunContext parameter to receive a message, but .run(message=...) was called with a non-None value.
+
+Observed Runtime Requirement:
+
+ValueError: Must provide at least one of:
+- message
+- responses
+- checkpoint_id
+
+Result:
+CONTRACT MISMATCH IDENTIFIED
+
+Impact:
+The runtime requires a message, responses, or checkpoint identifier to start execution. The current traceable_workflow definition exposes a zero-parameter signature and cannot receive a message payload.
+
+Evidence Status:
+CAPTURED
+
+TEST_002 Milestone Statement
+You can safely record:
+
+TEST_002 successfully executed workflow construction, instance construction, coroutine generation, coroutine execution, run-guard investigation, and run-guard recovery. Execution ultimately failed due to a contract mismatch: the runtime requires a message for a new run, while traceable_workflow exposes a zero-parameter signature () and cannot receive a message payload.
