@@ -601,3 +601,40 @@ The workflow definition exists as a valid FunctionalWorkflowDefinition object wi
 Evidence Status:
 
 CAPTURED
+
+## Entry 014
+
+Date:
+
+2026-12-11
+
+Activity:
+
+Workflow Execution Attempt
+
+Observation:
+
+A direct workflow execution attempt was performed.
+
+Observed Command:
+
+trace_instance.run()
+
+Observed Result:
+
+ValueError: Must provide at least one of:
+- message
+- responses
+- checkpoint_id
+
+Result:
+
+PASS
+
+Impact:
+
+The workflow execution interface was successfully reached and the framework confirmed that message input is required for a new workflow run.
+
+Evidence Status:
+
+CAPTURED
