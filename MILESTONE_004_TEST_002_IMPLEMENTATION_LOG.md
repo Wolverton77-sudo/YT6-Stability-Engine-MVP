@@ -753,3 +753,31 @@ The workflow definition signature aligns with the runtime execution contract and
 Evidence Status:
 PLANNED
 
+## Entry 018
+
+Date:
+2026-12-14
+
+Activity:
+Workflow Signature Correction Implementation
+
+Observation:
+The workflow definition was modified to accept a message parameter in order to align the workflow signature with the runtime execution contract identified during TEST_002 investigation.
+
+Previous Signature:
+
+async def traceable_workflow()
+
+Implemented Signature:
+
+async def traceable_workflow(message)
+
+Result:
+IMPLEMENTED
+
+Impact:
+The workflow definition now exposes a parameter capable of receiving the message required by the runtime execution interface.
+
+Evidence Status:
+CAPTURED
+
