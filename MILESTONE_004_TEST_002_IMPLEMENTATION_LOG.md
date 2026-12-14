@@ -503,3 +503,37 @@ The TEST_002 workflow instance appears capable of execution through the run inte
 Evidence Status:
 
 CAPTURED
+
+## Entry 012
+
+Date:
+
+2026-12-11
+
+Activity:
+
+Workflow Execution Method Discovery
+
+Observation:
+
+The FunctionalWorkflow instance was inspected to identify available execution methods.
+
+Observed Command:
+
+dir(trace_instance)
+
+Observed Result:
+
+The workflow instance exposed a run method.
+
+Result:
+
+PASS
+
+Impact:
+
+The TEST_002 workflow instance appears capable of execution through the run interface.
+
+Evidence Status:
+
+CAPTURED
