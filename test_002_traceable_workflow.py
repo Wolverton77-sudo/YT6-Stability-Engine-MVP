@@ -1,22 +1,18 @@
-# TEST_002 Traceable Workflow Prototype
+import asyncio
+import agent_framework
 
-TRACE_ID = "TRACE_001"
 
-runner_artifact = {
-    "trace_id": TRACE_ID
-}
+@agent_framework.workflow
+async def traceable_workflow(message):
+    return {
+        "trace_id": message
+    }
 
-reviewer_artifact = {
-    "trace_id": TRACE_ID,
-    "reviewed_artifact": runner_artifact
-}
 
-evidence_artifact = {
-    "trace_id": TRACE_ID,
-    "source_review": reviewer_artifact
-}
+trace_instance = traceable_workflow.build()
 
-result = evidence_artifact
+coro = trace_instance.run(message="TRACE_001")
+
+result = asyncio.run(coro)
 
 print(result)
-
