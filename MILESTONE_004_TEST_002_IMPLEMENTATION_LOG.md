@@ -402,4 +402,70 @@ The TEST_002 workflow progressed from a FunctionalWorkflowDefinition to a built 
 
 Evidence Status:
 
+CAPTURED## Entry 011
+
+Date:
+
+2026-12-11
+
+Activity:
+
+Functional Workflow Instance Verification
+
+Observation:
+
+The built workflow instance was inspected after workflow construction.
+
+Observed Command:
+
+type(trace_instance)
+
+Observed Result:
+
+<class 'agent_framework._workflows._functional.FunctionalWorkflow'>
+
+Result:
+
+PASS
+
+Impact:
+
+The TEST_002 workflow successfully progressed from a FunctionalWorkflowDefinition to a FunctionalWorkflow instance.
+
+Evidence Status:
+
+CAPTURED
+
+## Entry 011
+
+Date:
+
+2026-12-11
+
+Activity:
+
+Functional Workflow Instance Verification
+
+Observation:
+
+The built workflow instance was inspected after workflow construction.
+
+Observed Command:
+
+type(trace_instance)
+
+Observed Result:
+
+<class 'agent_framework._workflows._functional.FunctionalWorkflow'>
+
+Result:
+
+PASS
+
+Impact:
+
+The TEST_002 workflow successfully progressed from a FunctionalWorkflowDefinition to a FunctionalWorkflow instance.
+
+Evidence Status:
+
 CAPTURED
