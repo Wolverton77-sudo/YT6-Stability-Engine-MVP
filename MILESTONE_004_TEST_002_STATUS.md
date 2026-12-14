@@ -40,3 +40,10 @@ The following have not yet been demonstrated within the Agent Framework workflow
 - Multi-run reproducibility validation
 
 The current TEST_002 result should therefore be interpreted as validation of a minimal workflow execution and trace preservation capability rather than validation of the complete YT6 workflow architecture.
+
+TEST_001 validated workflow construction and investigation capability.
+
+TEST_002 validated minimal Agent Framework workflow execution with trace preservation
+
+.
+
