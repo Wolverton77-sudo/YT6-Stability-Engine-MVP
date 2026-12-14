@@ -720,7 +720,36 @@ Date:
 Activity:
 Workflow Signature Correction Plan
 
-TEST_002 Milestone Statement
-You can safely record:
+Observation:
+TEST_002 investigation identified a contract mismatch between the Agent Framework runtime execution requirements and the current workflow definition.
 
-TEST_002 successfully executed workflow construction, instance construction, coroutine generation, coroutine execution, run-guard investigation, and run-guard recovery. Execution ultimately failed due to a contract mismatch: the runtime requires a message for a new run, while traceable_workflow exposes a zero-parameter signature () and cannot receive a message payload.
+Verified Evidence:
+
+inspect.signature(traceable_workflow._func)
+
+Observed Result:
+
+<Signature ()>
+
+Observed Runtime Requirement:
+
+ValueError: Must provide at least one of:
+- message
+- responses
+- checkpoint_id
+
+Observed Contract Error:
+
+ValueError: @workflow function 'traceable_workflow' has no non-RunContext parameter to receive a message, but .run(message=...) was called with a non-None value.
+
+Planned Corrective Action:
+
+Modify the workflow definition to accept a message parameter and repeat execution testing.
+
+Expected Outcome:
+
+The workflow definition signature aligns with the runtime execution contract and execution progresses beyond contract validation.
+
+Evidence Status:
+PLANNED
+
