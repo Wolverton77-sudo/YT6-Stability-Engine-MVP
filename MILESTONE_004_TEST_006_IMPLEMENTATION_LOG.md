@@ -62,6 +62,31 @@ IN PROGRESS
 Evidence Status:
 INITIALISED
 
+## Entry 002
+
+Date:
+2026-12-14
+
+Activity:
+Persistence Workflow Construction
+
+Observation:
+A persistence workflow was implemented to validate artifact storage and recovery following workflow execution.
+
+Implementation File:
+test_006_persistence_workflow.py
+
+Observed Implementation:
+The workflow executes the Runner, Reviewer, and Evidence stages, writes the resulting artifact to a JSON file, reloads the persisted artifact, and verifies the recovered contents using assertions.
+
+Result:
+IMPLEMENTED
+
+Impact:
+A minimal persistence and recovery workflow is now available for execution testing within the Agent Framework runtime.
+
+Evidence Status:
+CAPTURED
 ## Entry 003
 
 Date:
