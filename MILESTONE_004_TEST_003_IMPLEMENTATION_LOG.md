@@ -44,7 +44,7 @@ Success Criteria:
 - No manual reconstruction is required.
 
 Current Status:
-IN PROGRESS
+ PASS
 
 Evidence Status:
 INITIALISED
