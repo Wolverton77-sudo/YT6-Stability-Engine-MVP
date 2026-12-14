@@ -25,11 +25,9 @@ TEST_002 has successfully demonstrated a minimal end-to-end Agent Framework work
 
 A message containing `TRACE_001` was accepted by the workflow and returned within the workflow output event without modification.
 
-TEST_002 objective has been minimally demonstrated and provides a verified foundation for future Runner, Reviewer, and Evidence stage integration.Limitation:
+TEST_002 objective has been minimally demonstrated and provides a verified foundation for future Runner, Reviewer, and Evidence stage integration.
 
-TEST_002 currently demonstrates trace preservation within a minimal Agent Framework workflow execution.
-
-Runner, Reviewer and Evidence stage integration have not yet been demonstrated within the Agent Framework workflow.## Limitations
+## Limitations
 
 TEST_002 currently demonstrates trace preservation within a minimal Agent Framework workflow execution.
 
