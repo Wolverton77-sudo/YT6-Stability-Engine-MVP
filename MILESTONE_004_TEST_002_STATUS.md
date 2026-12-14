@@ -43,7 +43,7 @@ The current TEST_002 result should therefore be interpreted as validation of a m
 
 TEST_001 validated workflow construction and investigation capability.
 
-TEST_002 validated minimal Agent Framework workflow execution with trace preservation# TEST_003 Status
+TEST_002 validated minimal Agent Framework workflow execution with trace
 
 Status: IN PROGRESS
 
