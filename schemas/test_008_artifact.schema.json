@@ -1,0 +1,30 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "YT6 TEST_008 Accumulation Artifact",
+  "type": "object",
+  "required": [
+    "artifact_id",
+    "trace_id",
+    "runner_status",
+    "review_status",
+    "evidence_status"
+  ],
+  "properties": {
+    "artifact_id": {
+      "type": "string"
+    },
+    "trace_id": {
+      "type": "string"
+    },
+    "runner_status": {
+      "type": "string"
+    },
+    "review_status": {
+      "type": "string"
+    },
+    "evidence_status": {
+      "type": "string"
+    }
+  },
+  "additionalProperties": false
+}
