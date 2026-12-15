@@ -1,0 +1,84 @@
+# TEST_016 Objective
+
+## Objective
+
+Validate comparison report validation within the Agent Framework validation workflow.
+
+## Purpose
+
+Demonstrate that a recovered comparison report result can be validated against an expected structure and that required fields can be verified without modification.
+
+## Scope
+
+TEST_016 is limited to validation of an existing recovered comparison report result.
+
+The purpose is to confirm that recovered comparison report results remain structurally valid and contain all required fields.
+
+## Expected Evidence
+
+Recovered Comparison Report Result
+
+↓
+
+Validation
+
+↓
+
+Required Field Verification
+
+↓
+
+Validation Result
+
+## Pass Criteria
+
+- A recovered comparison report result exists.
+- The recovered result can be loaded.
+- Required fields can be identified.
+- Required fields can be verified.
+- The recovered result conforms to the expected structure.
+- No manual reconstruction is required.
+- Validation evidence is produced during execution.
+
+## Fail Criteria
+
+A FAIL result will be recorded if any of the following occur:
+
+- Recovered comparison report result cannot be found.
+- Recovered comparison report result cannot be loaded.
+- Required fields are missing.
+- Validation process fails.
+- Recovered result structure is invalid.
+- Manual reconstruction is required.
+- Validation evidence cannot be produced.
+
+## Scope Limitation
+
+TEST_016 focuses exclusively on validation of a recovered comparison report result.
+
+The following capabilities are not within scope:
+
+- Learning behaviour
+- Trend analysis
+- Insight generation
+- Recommendations
+- Report synthesis
+- Report ranking
+- Autonomous decisions
+- Automated interpretation
+
+## Success Statement
+
+TEST_016 will be considered successful when a recovered comparison report result can be validated and verified against expected required fields without modification.
+
+## Expected Verification
+
+VALIDATION_FIELDS_PRESENT: PASS
+
+REPORT_VALIDATION_CHECK: PASS
+
+## Guiding Principle
+
+The next correct move.
+
+The evidence gets the last vote.
