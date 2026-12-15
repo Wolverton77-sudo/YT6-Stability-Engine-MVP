@@ -83,3 +83,34 @@ Guiding Principle:
 The next correct move.
 
 The evidence gets the last vote.
+
+## Entry 002
+
+Date:
+2026-12-15
+
+Activity:
+Comparison Workflow Execution Attempt
+
+Observation:
+Two accumulated workflow artifacts were successfully compared and a comparison report was produced.
+
+Observed Command:
+python test_009_comparison_workflow.py
+
+Observed Result:
+MATCHING_FIELDS: ['evidence_status', 'review_status', 'runner_status']
+
+DIFFERENT_FIELDS: ['artifact_id', 'trace_id']
+
+Observed Verification:
+COMPARISON_CHECK: PASS
+
+Result:
+PASS
+
+Impact:
+Observed similarities and differences between accumulated artifacts were successfully identified without modifying either source artifact.
+
+Evidence Status:
+CAPTURED
