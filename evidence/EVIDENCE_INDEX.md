@@ -91,8 +91,47 @@ Full Automated Pipeline:
 PENDING
 
 Status:
+
 IN PROGRESS
 
+
+## TEST_021 - RUN_EA85C265
+
+**Evidence File:**
+TEST_021_INTEGRATED_RUNNER_EVIDENCE.md
+
+**Task ID:**
+TASK_TEST_021
+
+**Model:**
+DeepSeek-V4.1-Flash-1017
+
+**Runner Version:**
+YT6_FOUNDRY_RUNNER_TEST_021_V2
+
+**Outcome:**
+Genuine Microsoft Foundry model execution through the integrated YT6 Runner.
+
+**Runner Execution:**
+PASS
+
+**Canonical Run Record Schema Validation:**
+PASS
+
+**Independent Saved Artifact Validation:**
+PASS
+
+**Run ID and Task ID Consistency:**
+PASS
+
+**Reviewer Integration:**
+PENDING
+
+**Evidence Agent Integration:**
+PENDING
+
+**Overall TEST_021 Status:**
+IN PROGRESS
 
 
 
