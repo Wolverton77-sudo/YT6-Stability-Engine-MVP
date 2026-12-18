@@ -132,6 +132,42 @@ PENDING
 
 **Overall TEST_021 Status:**
 IN PROGRESS
+---
+
+## RUN_027 - Preliminary Contract Transformation Validation
+
+Evidence File:
+RUN_027_PRELIMINARY_VALIDATION.md
+
+Source Run:
+RUN_EA85C265
+
+Test Script:
+test_027_contract_validation.py
+
+Review Artifacts Assessed:
+2
+
+Contract Compatibility:
+INCOMPATIBLE (both artifacts)
+
+Submission Allowed:
+FALSE
+
+Within-Execution Determinism:
+PASS
+
+Source Integrity:
+PASS
+
+Full Three-Artifact Validation:
+PENDING
+
+Evidence Agent Integration:
+PENDING
+
+Status:
+IN PROGRESS
 
 
 
