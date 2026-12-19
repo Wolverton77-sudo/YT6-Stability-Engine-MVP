@@ -402,5 +402,57 @@ Never lose the human in the engineering.
 
 
 
+**The evidence gets the last vote.**---
+
+## 13. Cross-Execution Reproducibility Validation
+
+**Test:** RUN_027  
+**Validation Type:** Independent Python execution comparison  
+**Artifacts Assessed:** 3
+
+### Execution A
+
+**Output File:** run_027_execution_a.txt
+
+**SHA-256:**
+
+D71A641D8F61C7CF9F6543477853D5087A061E52470E7BDF8C78AF2A83612514
+
+### Execution B
+
+**Output File:** run_027_execution_b.txt
+
+**SHA-256:**
+
+D71A641D8F61C7CF9F6543477853D5087A061E52470E7BDF8C78AF2A83612514
+
+### Observed Results
+
+- Execution A output captured.
+- Execution B output captured.
+- SHA-256 fingerprints identical.
+- Byte-for-byte output comparison: PASS.
+- Cross-execution reproducibility: PASS.
+
+### Engineering Assessment
+
+Two separate executions of the RUN_027 compatibility validator produced identical saved output files.
+
+This supports deterministic compatibility assessment for the three tested inputs.
+
+The result does not establish deterministic behaviour for all possible Review Records.
+
+### Outstanding Validation
+
+- Automated submission blocking has not been demonstrated.
+- Evidence Agent handoff remains untested.
+- Production integration readiness remains unverified.
+
+**Cross-Execution Reproducibility: PASS**
+
+**Overall RUN_027 Status: IN PROGRESS**
+
 **The evidence gets the last vote.**
+
+
 
