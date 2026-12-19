@@ -401,8 +401,9 @@ Evidence should never depend on human reconstruction.
 Never lose the human in the engineering.
 
 
+The evidence gets the last vote.
 
-**The evidence gets the last vote.**---
+
 
 ## 13. Cross-Execution Reproducibility Validation
 
