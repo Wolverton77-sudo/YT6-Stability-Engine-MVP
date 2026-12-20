@@ -49,7 +49,6 @@ The Contract Transformation Layer must not:
 
 Information must flow forward without unsupported reconstruction.
 
----
 
 ## 3. Test Environment
 
@@ -87,7 +86,6 @@ Fixtures 003 and 004 are controlled test inputs.
 They must not be represented as independently executed
 Reviewer assessments.
 
----
 
 ## 4. Original Three-Artifact Submission-Gate Test
 
@@ -719,5 +717,273 @@ The evidence-processing function remains a test-only stub.
 
 Never lose the human in the engineering.
 
+**The evidence gets the last vote.**---
+
+## 16. RUN_027 Strict Required-Field Value Validation
+
+**Date:** 19 December 2026
+**Test Script:** test_027_submission_gate.py
+**Test Status:** PASS FOR TESTED NEGATIVE PATHS
+**Overall RUN_027 Status:** IN PROGRESS
+
+### Objective
+
+Extend the existing submission gate to distinguish:
+
+1. Alignment-schema compatibility.
+2. Evidence Agent required-field presence.
+3. Required-field value validity.
+4. Evidence readiness.
+
+The gate must reject incompatible or unready artifacts
+without modifying source evidence.
+
+### Implementation
+
+The script now includes:
+
+- validate_field_value()
+- evidence_fields_present
+- evidence_values_valid
+- evidence_fields_compatible
+- invalid_value_fields
+
+The local validation rules check:
+
+- Required strings are non-empty.
+- Timestamps contain valid timezone information.
+- Review scores are numeric and within 0 to 100.
+- Review statuses use permitted alignment-schema values.
+- Review decisions use permitted alignment-schema values.
+
+These are controlled local gate rules.
+
+Complete Evidence Agent input acceptance remains unverified.
+
+### Observed Execution
+
+Command:
+
+python .\test_027_submission_gate.py
+
+### Artifact Results
+
+| Artifact | Missing Fields | Invalid Values | Gate |
+|---|---:|---:|---|
+| review_record.json | 3 | 1 | BLOCKED |
+| review_record_v2.json | 2 | 3 | BLOCKED |
+| test_027_review_fixture_003.json | 2 | 0 | BLOCKED |
+| test_027_alignment_fixture_004.json | 1 | 1 | BLOCKED |
+
+### Fixture 004 Finding
+
+Alignment-schema compatibility: PASS
+
+Missing required field:
+
+- timestamp
+
+Invalid required-field value:
+
+- review_score
+
+Evidence readiness: FALSE
+
+Submission: BLOCKED
+
+Source integrity: PASS
+
+### Execution Summary
+
+- Blocked: 4
+- Processed: 0
+- Errors: 0
+- Strict Validation Test: PASS
+- Source Integrity: PASS for all four artifacts
+
+### Implementation Integrity
+
+Pre-validation backup:
+
+test_027_submission_gate_before_field_validation.py
+
+SHA-256:
+
+CD12F4ED19A8B1EDF8AF3BBD91ABB87709CEA30908DBE17BF0DCB7915F73F2BF
+
+Current strict-validation script:
+
+test_027_submission_gate.py
+
+SHA-256:
+
+7EC685EA018F2886755CD482E3FEFD6B0871ECE3AE3279BA024FA0CEBDD7932B
+
+The backup and current implementation were confirmed
+to differ at the byte level.
+
+The current implementation's fingerprint was rechecked
+and matched its previously recorded value.
+
+### Verified Engineering Conclusions
+
+1. Strict required-field value checking was implemented.
+2. Missing and invalid values were reported separately.
+3. All four tested artifacts remained blocked.
+4. No processing events occurred.
+5. No execution errors were reported.
+6. Source-integrity checks passed.
+
+### Outstanding Validation
+
+- Positive-path submission.
+- Complete Evidence Agent input acceptance.
+- Actual Evidence Agent execution.
+- Automated evidence-record generation.
+- Complete end-to-end pipeline integration.
+
+The evidence-processing function remains a test-only stub.
+
+**RUN_027 Overall Status: IN PROGRESS**
+
+Never lose the human in the engineering.
+
 **The evidence gets the last vote.**
+
+---
+
+## 16. RUN_027 Strict Required-Field Value Validation
+
+**Date:** 19 December 2026
+**Test Script:** test_027_submission_gate.py
+**Test Status:** PASS FOR TESTED NEGATIVE PATHS
+**Overall RUN_027 Status:** IN PROGRESS
+
+### Objective
+
+Extend the existing submission gate to distinguish:
+
+1. Alignment-schema compatibility.
+2. Evidence Agent required-field presence.
+3. Required-field value validity.
+4. Evidence readiness.
+
+The gate must reject incompatible or unready artifacts
+without modifying source evidence.
+
+### Implementation
+
+The script now includes:
+
+- validate_field_value()
+- evidence_fields_present
+- evidence_values_valid
+- evidence_fields_compatible
+- invalid_value_fields
+
+The local validation rules check:
+
+- Required strings are non-empty.
+- Timestamps contain valid timezone information.
+- Review scores are numeric and within 0 to 100.
+- Review statuses use permitted alignment-schema values.
+- Review decisions use permitted alignment-schema values.
+
+These are controlled local gate rules.
+
+Complete Evidence Agent input acceptance remains unverified.
+
+### Observed Execution
+
+Command:
+
+python .\test_027_submission_gate.py
+
+### Artifact Results
+
+| Artifact | Missing Fields | Invalid Values | Gate |
+|---|---:|---:|---|
+| review_record.json | 3 | 1 | BLOCKED |
+| review_record_v2.json | 2 | 3 | BLOCKED |
+| test_027_review_fixture_003.json | 2 | 0 | BLOCKED |
+| test_027_alignment_fixture_004.json | 1 | 1 | BLOCKED |
+
+### Fixture 004 Finding
+
+Alignment-schema compatibility: PASS
+
+Missing required field:
+
+- timestamp
+
+Invalid required-field value:
+
+- review_score
+
+Evidence readiness: FALSE
+
+Submission: BLOCKED
+
+Source integrity: PASS
+
+### Execution Summary
+
+- Blocked: 4
+- Processed: 0
+- Errors: 0
+- Strict Validation Test: PASS
+- Source Integrity: PASS for all four artifacts
+
+### Implementation Integrity
+
+Pre-validation backup:
+
+test_027_submission_gate_before_field_validation.py
+
+SHA-256:
+
+CD12F4ED19A8B1EDF8AF3BBD91ABB87709CEA30908DBE17BF0DCB7915F73F2BF
+
+Current strict-validation script:
+
+test_027_submission_gate.py
+
+SHA-256:
+
+7EC685EA018F2886755CD482E3FEFD6B0871ECE3AE3279BA024FA0CEBDD7932B
+
+The backup and current implementation were confirmed
+to differ at the byte level.
+
+The current implementation's fingerprint was rechecked
+and matched its previously recorded value.
+
+### Verified Engineering Conclusions
+
+1. Strict required-field value checking was implemented.
+2. Missing and invalid values were reported separately.
+3. All four tested artifacts remained blocked.
+4. No processing events occurred.
+5. No execution errors were reported.
+6. Source-integrity checks passed.
+
+### Outstanding Validation
+
+- Positive-path submission.
+- Complete Evidence Agent input acceptance.
+- Actual Evidence Agent execution.
+- Automated evidence-record generation.
+- Complete end-to-end pipeline integration.
+
+The evidence-processing function remains a test-only stub.
+
+**RUN_027 Overall Status: IN PROGRESS**
+
+Never lose the human in the engineering.
+
+**The evidence gets the last vote.**
+
+
+
+
 
