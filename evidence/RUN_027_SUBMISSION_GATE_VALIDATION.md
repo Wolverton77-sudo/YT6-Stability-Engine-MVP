@@ -1,6 +1,5 @@
 # YT6 RUN_027: Submission Gate Validation
-
-**Test ID:** RUN_027  
+ **Test ID:** RUN_027  
 **Project:** YT6 Stability Engine MVP  
 **Repository:** Wolverton77-sudo/YT6-Stability-Engine-MVP  
 **Test Script:** test_027_submission_gate.py  
