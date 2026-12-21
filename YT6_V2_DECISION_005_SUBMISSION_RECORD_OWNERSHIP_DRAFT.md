@@ -267,5 +267,72 @@ DEFER outcomes must remain traceable.
 
 Preservation is not approval.
 
-**Section 7 Status: PROPOSED / NOT VALIDATED**
+**Section 7 Status: PROPOSED / NOT VALIDATED**---
+
+## 8. Proposed Processing Sequence
+
+Stage 1:
+Runner produces execution evidence.
+
+Stage 2:
+Reviewer evaluates recorded evidence.
+
+Stage 3:
+Contract Transformation Layer reports
+compatibility and deficiencies.
+
+Stage 4:
+Evidence Submission Assembly Component
+constructs a separate proposed record.
+
+Stage 5:
+Independent submission validation
+and authorisation occur.
+
+Stage 6:
+Evidence Agent receives an authorised
+submission and validates it.
+
+Stage 7:
+Evidence generation is independently
+verified.
+
+Stage 8:
+Evidence Index linkage is verified.
+
+Each stage requires its own recorded result.
+
+A PASS at one stage does not establish
+a PASS at subsequent stages.
+
+**Section 8 Status: PROPOSED / NOT VALIDATED**
+
+---
+
+## 9. Failure Handling
+
+If required submission information is missing
+or incompatible:
+
+1. Preserve the original source artifacts.
+2. Record the failed validation condition.
+3. Identify the specific deficiency.
+4. Block unauthorised submission.
+5. Preserve source identifiers and traceability.
+6. Report the applicable failure status.
+
+The Assembly Component may produce a
+diagnostic record when separately authorised.
+
+A diagnostic record must not be confused
+with an approved Evidence Submission Record.
+
+No automatic retry is authorised by this draft.
+
+Missing information must remain missing.
+
+**Section 9 Status: PROPOSED / NOT VALIDATED**
+
+
+
 
