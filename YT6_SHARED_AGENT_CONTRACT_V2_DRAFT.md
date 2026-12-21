@@ -529,5 +529,56 @@ replaced with fabricated information.
 
 **Section 6.3 Status: PROPOSED / NOT VALIDATED**
 
+### 6.4 Proposed Evidence Agent Output Contract
+
+The Evidence Agent SHALL return structured
+validation and evidence-processing results.
+
+Existing V1 output fields include:
+
+- run_id
+- status
+- traceability_status
+- evidence_created
+- validation_status
+- audit_status
+
+Permitted V1 status values:
+
+- SUCCESS
+- BLOCKED
+- FAILURE
+
+Traceability values:
+
+- PASS
+- WARNING
+- FAIL
+
+Validation values:
+
+- VALID
+- INVALID
+
+Audit values:
+
+- SUCCESS
+- BLOCKED
+- FAILURE
+
+The proposed V2 interface must preserve
+these distinctions.
+
+A successful validation result must not
+automatically imply successful evidence creation.
+
+Evidence creation must be supported by
+observed execution and traceability records.
+
+No evidence record may be claimed to exist
+without verification.
+
+**Section 6.4 Status: PROPOSED / NOT VALIDATED**
+
 
 
