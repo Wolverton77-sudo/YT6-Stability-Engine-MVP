@@ -580,5 +580,31 @@ without verification.
 
 **Section 6.4 Status: PROPOSED / NOT VALIDATED**
 
+### 6.5 Traceability and Source Integrity
 
+The Evidence Agent SHALL verify the
+following traceability relationships:
+
+TASK → RUN → REVIEW → EVIDENCE → INDEX
+
+Before evidence generation, the agent must:
+
+1. Verify Task and Run identifiers.
+2. Verify the source Runner record.
+3. Verify the source Reviewer record.
+4. Check source-artifact integrity.
+5. Confirm submission authorisation.
+6. Record missing or broken traceability links.
+
+The Evidence Agent SHALL NOT:
+
+- Modify original source artifacts.
+- Invent missing traceability links.
+- Treat DEFER as approval.
+- Claim evidence creation without verification.
+
+Incomplete traceability must be reported
+rather than silently corrected.
+
+**Section 6.5 Status: PROPOSED / NOT VALIDATED**
 
