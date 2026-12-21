@@ -187,3 +187,85 @@ Evidence Agent acceptance must be
 independently verified.
 
 **Section 4.4 Status: PROPOSED / NOT VALIDATED**
+---
+
+## 5. Source Integrity
+
+Original Runner and Reviewer artifacts
+must remain unchanged.
+
+The Evidence Submission Assembly Component
+SHALL reference verified source artifacts.
+
+Source SHA-256 fingerprints SHALL be recorded
+where required by the approved contract.
+
+A matching fingerprint establishes byte-level
+integrity, not factual correctness.
+
+Missing information must remain missing.
+
+No component may manufacture information
+to satisfy another component's requirements.
+
+Source provenance must remain independently
+verifiable.
+
+**Section 5 Status: PROPOSED / NOT VALIDATED**
+
+---
+
+## 6. Timestamp Handling
+
+The proposed canonical execution timestamp
+is timestamp_utc.
+
+Evidence Agent V1 requires timestamp.
+
+These fields must not be silently treated
+as interchangeable.
+
+Any proposed mapping requires:
+
+1. Explicit architectural approval.
+2. Defined source and destination semantics.
+3. Versioned mapping rules.
+4. Verified source provenance.
+5. Independent validation.
+6. Regression testing.
+
+Original timestamp values must remain
+unchanged and recoverable.
+
+No timestamp mapping is authorised
+by this decision.
+
+**Section 6 Status: PROPOSED / NOT VALIDATED**
+
+---
+
+## 7. DEFER Handling
+
+A DEFER decision SHALL:
+
+1. Preserve the original Review Record.
+2. Preserve the reason for deferral.
+3. Prevent automatic approved submission.
+4. Remain available for authorised audit
+   preservation.
+5. Require a separate resolution process
+   before reconsideration.
+
+The Assembly Component SHALL NOT:
+
+- Convert DEFER into ACCEPT.
+- Invent missing review scores.
+- Rewrite Reviewer conclusions.
+- Treat preservation as approval.
+
+DEFER outcomes must remain traceable.
+
+Preservation is not approval.
+
+**Section 7 Status: PROPOSED / NOT VALIDATED**
+
