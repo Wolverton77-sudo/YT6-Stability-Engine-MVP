@@ -364,3 +364,105 @@ PENDING
 
 **Section 4 Status: DRAFT / NOT VALIDATED**
 
+---
+
+## 5. Versioned Reviewer Interface
+
+### 5.1 Purpose
+
+Define the proposed interface between the
+YT6 Evidence Reviewer and downstream components.
+
+The Reviewer evaluates recorded execution evidence.
+
+It must preserve uncertainty and distinguish
+review decisions from execution status.
+
+### 5.2 Reviewer Responsibilities
+
+The Reviewer SHALL:
+
+1. Consume verified Runner records.
+2. Preserve Run and Task identifiers.
+3. Evaluate execution evidence.
+4. Record findings and review notes.
+5. Identify missing or insufficient evidence.
+6. Report review decisions separately
+   from execution status.
+7. Preserve source-artifact integrity.
+
+The Reviewer SHALL NOT:
+
+- Modify Runner evidence.
+- Fabricate numerical scores.
+- Invent missing timestamps.
+- Convert uncertainty into approval.
+- Claim unsupported factual accuracy.
+
+### 5.3 Proposed V2 Review Decisions
+
+The proposed decision values are:
+
+- ACCEPT
+- REJECT
+- DEFER
+
+ACCEPT:
+Evidence satisfies approved review criteria.
+
+REJECT:
+Evidence fails approved review criteria.
+
+DEFER:
+Evidence is insufficient for a supported
+acceptance or rejection decision.
+
+These values remain PROPOSED.
+
+They do not replace existing V1 enumerations
+without an approved schema revision.
+
+### 5.4 Engineering Status
+
+Reviewer V2 Interface:
+DRAFT / NOT VALIDATED
+
+Decision Enumeration:
+PROPOSED / NOT APPROVED
+
+Live Reviewer Instructions:
+UNCHANGED
+
+**Section 5 Status: DRAFT / NOT VALIDATED**
+
+### 5.5 Non-Computable Scoring
+
+The Reviewer SHALL NOT generate a numerical score
+when the available evidence is insufficient.
+
+Proposed V2 representation:
+
+{
+  "review_score": null,
+  "score_status": "NOT_COMPUTABLE"
+}
+
+When a score is supported by sufficient evidence,
+the proposed representation is:
+
+{
+  "review_score": 91,
+  "score_status": "COMPUTED"
+}
+
+The numerical value above is illustrative only.
+It is not a new observed Reviewer result.
+
+The scoring framework and computation rules
+require separate approval and validation.
+
+The existing V1 contracts must not be silently
+replaced by this proposed representation.
+
+**Scoring Contract Status: PROPOSED / NOT VALIDATED**
+
