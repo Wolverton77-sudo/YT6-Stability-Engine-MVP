@@ -608,3 +608,134 @@ rather than silently corrected.
 
 **Section 6.5 Status: PROPOSED / NOT VALIDATED**
 
+### 6.6 Proposed Traceability Validation Sequence
+
+**Status: PROPOSED / NOT VALIDATED**
+
+#### Purpose
+
+Define the order in which traceability
+relationships must be verified.
+
+The system must not require evidence
+or index records to exist before they
+have been legitimately generated.
+
+#### Stage 1: Pre-Submission Validation
+
+Before Evidence Agent execution,
+verify the available upstream chain:
+
+TASK → RUN → REVIEW
+
+Required checks:
+
+1. Task identifier is present.
+2. Run identifier is present.
+3. Runner record exists.
+4. Reviewer record exists.
+5. Run and Task identifiers are consistent.
+6. Source-artifact integrity is verified.
+7. Reviewer decision eligibility is evaluated.
+8. Required submission fields are validated.
+9. Evidence readiness is evaluated.
+10. Submission authorisation is confirmed.
+
+Missing or incompatible information
+must be reported without fabrication.
+
+If a mandatory condition fails:
+
+Submission Status: BLOCKED
+
+Evidence Generation: NOT AUTHORISED
+
+#### Stage 2: Evidence Agent Execution
+
+Only an authorised and compatible
+submission may proceed.
+
+The Evidence Agent must:
+
+1. Validate the received submission.
+2. Preserve source-artifact references.
+3. Record validation outcomes.
+4. Generate evidence only when authorised
+   requirements are satisfied.
+5. Report execution failures accurately.
+
+A successful submission-gate decision
+does not establish successful Evidence
+Agent execution.
+
+#### Stage 3: Post-Generation Verification
+
+After evidence generation, verify:
+
+TASK → RUN → REVIEW → EVIDENCE
+
+Required checks:
+
+1. Evidence Record exists.
+2. Evidence identifier is present.
+3. Evidence references the correct Run.
+4. Evidence references the correct Review.
+5. Source integrity remains preserved.
+6. Evidence generation status is verified.
+
+Do not report successful evidence
+generation without an observed record.
+
+#### Stage 4: Evidence Index Verification
+
+After successful evidence persistence,
+verify the complete intended chain:
+
+TASK → RUN → REVIEW → EVIDENCE → INDEX
+
+Required checks:
+
+1. Evidence Index entry exists.
+2. Index references the correct Evidence Record.
+3. Run and Task relationships remain consistent.
+4. Review provenance remains traceable.
+5. Required links can be independently verified.
+
+The complete traceability chain may
+be reported as PASS only when every
+required relationship has been verified.
+
+If any required link is missing or broken,
+the system must report the deficiency.
+
+A successful Evidence Agent execution
+does not automatically establish
+successful Evidence Index integration.
+
+#### Stage 5: Final Traceability Assessment
+
+The system SHALL distinguish:
+
+- Pre-submission validation.
+- Evidence Agent execution.
+- Evidence Record verification.
+- Evidence Index verification.
+- Complete chain verification.
+
+Each stage must have its own recorded result.
+
+No stage may be reported as PASS solely
+because an earlier stage succeeded.
+
+### Engineering Status
+
+Traceability sequencing:
+PROPOSED / NOT VALIDATED
+
+Complete end-to-end traceability:
+NOT DEMONSTRATED
+
+Actual Evidence Agent integration:
+PENDING
+
+**Section 6.6 Status: DRAFT / NOT VALIDATED**
