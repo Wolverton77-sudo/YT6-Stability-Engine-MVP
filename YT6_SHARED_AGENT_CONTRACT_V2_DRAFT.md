@@ -739,3 +739,64 @@ Actual Evidence Agent integration:
 PENDING
 
 **Section 6.6 Status: DRAFT / NOT VALIDATED**
+
+### 6.7 Proposed Failure and DEFER Handling
+
+**Status: PROPOSED / NOT VALIDATED**
+
+#### Purpose
+
+Define how the Evidence Agent should handle
+failed validation, rejected submissions
+and deferred Reviewer decisions.
+
+Preservation is not approval.
+
+#### Failure Handling
+
+When mandatory validation fails,
+the Evidence Agent SHALL:
+
+1. Block approved evidence generation.
+2. Record the observed validation deficiency.
+3. Preserve original source references.
+4. Preserve the original Reviewer decision.
+5. Report the applicable failure status.
+6. Avoid generating unsupported evidence.
+
+Missing information must remain missing.
+
+#### DEFER Handling
+
+When the Reviewer decision is DEFER:
+
+1. Preserve the original Review Record.
+2. Record the unresolved evidence deficiency.
+3. Prevent automatic approved evidence generation.
+4. Preserve source identifiers and traceability.
+5. Require a separately authorised resolution
+   before reconsidering submission.
+
+DEFER must never be silently converted
+into ACCEPT or PASS.
+
+#### Audit Preservation
+
+A separate Audit Preservation Component
+is proposed for retaining blocked,
+rejected and deferred records.
+
+This component remains:
+
+DRAFT / NOT VALIDATED
+
+Its implementation is not authorised.
+
+#### Engineering Limitations
+
+These requirements describe proposed V2 behaviour.
+
+They do not establish actual Evidence Agent
+execution or successful integration.
+
+**Section 6.7 Status: PROPOSED / NOT VALIDATED**
