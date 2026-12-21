@@ -92,4 +92,127 @@ The Evidence Agent SHALL:
 6. Generate evidence records only when requirements
    are satisfied.
 
-The
+The Evidence Agent SHALL NOT:
+
+- Modify original Runner records.
+- Modify original Reviewer records.
+- Invent missing timestamps.
+- Generate unsupported review scores.
+- Rewrite Reviewer decisions.
+- Treat DEFER as approval.
+- Generate evidence when required validation fails.
+- Claim successful integration without execution evidence.
+
+Missing information must remain missing.
+
+Preservation is not approval.
+
+---
+
+## 3. Contract Transformation Layer
+
+### 3.1 Purpose
+
+The Contract Transformation Layer operates between
+the Evidence Reviewer and Evidence Agent.
+
+Its purpose is to identify contract incompatibilities
+before downstream evidence submission.
+
+The layer is a validation and reporting component.
+
+It is not authorised to modify source evidence
+or generate Evidence Agent records.
+
+### 3.2 Required Responsibilities
+
+The Contract Transformation Layer SHALL:
+
+1. Inspect submitted Reviewer artifacts.
+2. Validate the applicable alignment schema.
+3. Check Evidence Agent required-field presence.
+4. Validate required-field values.
+5. Evaluate evidence readiness independently.
+6. Identify and report contract deficiencies.
+7. Preserve source identifiers and traceability.
+8. Report submission eligibility.
+9. Block incompatible or unready submissions.
+10. Preserve source-artifact integrity.
+
+### 3.3 Prohibited Actions
+
+The Contract Transformation Layer SHALL NOT:
+
+- Modify original Runner artifacts.
+- Modify original Reviewer artifacts.
+- Invent missing timestamps.
+- Generate unsupported numerical scores.
+- Rewrite Reviewer decisions.
+- Convert DEFER into approval.
+- Silently rename incompatible fields.
+- Fabricate missing evidence.
+- Override Evidence Agent validation.
+- Claim successful downstream processing
+  without observed execution evidence.
+  
+### 3.4 Independent Validation Conditions
+
+The Contract Transformation Layer SHALL report:
+
+- alignment_schema_compatible
+- evidence_fields_present
+- evidence_values_valid
+- evidence_fields_compatible
+- evidence_ready
+
+These conditions must remain distinguishable.
+
+Proposed submission rule:
+
+submission_allowed =
+    alignment_schema_compatible
+    AND evidence_fields_compatible
+    AND evidence_ready
+
+If any required condition is FALSE,
+submission must be BLOCKED.
+
+This rule describes proposed contract behaviour.
+
+It does not establish successful positive-path
+submission or actual Evidence Agent integration.
+
+**Section Status: PROPOSED / NOT VALIDATED** 
+
+### 3.5 Contract Compatibility Limitations
+
+The existing Reviewer Evidence Alignment Schema
+defines timestamp_utc but does not require it.
+
+Evidence Agent V1 requires timestamp.
+
+The alignment schema specifies:
+
+additionalProperties: false
+
+The schema does not define timestamp.
+
+Therefore, a single unchanged JSON record cannot
+satisfy both contracts under the current
+direct-submission gate.
+
+This finding is based on contract inspection.
+
+It is not evidence of a successful positive-path test.
+
+The Contract Transformation Layer SHALL NOT
+silently rename timestamp_utc to timestamp.
+
+Any mapping requires an explicit, versioned
+architectural decision and validation.
+
+**Finding Status: CONFIRMED BY CONTRACT INSPECTION**
+
+**Positive-Path Submission: NOT DEMONSTRATED**
+
+
