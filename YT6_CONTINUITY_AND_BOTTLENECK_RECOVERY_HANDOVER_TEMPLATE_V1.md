@@ -104,7 +104,9 @@ Never fabricate missing evidence.
 
 ---
 
-## 7. Bottleneck ObservationBottleneck Identified:
+## 7. Bottleneck Observation
+
+Bottleneck Identified:
 [DESCRIPTION]
 
 Observed Impact:
@@ -142,6 +144,68 @@ Remaining Risk:
 6. CONTINUE
    Take one controlled forward action.
 
+## 9. Continuity Acceptance Criteria
+
+PASS requires:
+
+- Previous engineering state recovered.
+- Verified results correctly identified.
+- Outstanding decisions preserved.
+- No unsupported success claims.
+- Next engineering action identified.
+
+FAIL requires:
+
+- Missing critical evidence.
+- Incorrect engineering status.
+- Unsupported claims.
+- Loss of unresolved decisions.
+
+If evidence is insufficient:
+
+Status: INCOMPLETE / REQUIRES REVIEW
+
 ---
+
+## 10. Receiving Session Instructions
+
+Before continuing:
+
+1. Read this handover.
+2. Identify the active engineering checkpoint.
+3. Verify available evidence.
+4. Report inconsistencies.
+5. Preserve unresolved decisions.
+6. Recommend one controlled next action.
+
+Do not modify code or schemas
+during initial handover reconciliation.
+
+---
+
+## 11. Validation Status
+
+Human-guided continuity:
+DEMONSTRATED IN PREVIOUS YT6 WORK.
+
+Automated cross-conversation continuity:
+NOT YET VALIDATED.
+
+Template effectiveness:
+PENDING FORMAL TESTING.
+
+---
+
+## 12. Final Engineering Principle
+
+Observe the bottleneck.
+Preserve what matters.
+Recover with clarity.
+Continue with purpose.
+
+Never lose the human in the engineering.
+
+The evidence gets the last vote.
+
 
 
