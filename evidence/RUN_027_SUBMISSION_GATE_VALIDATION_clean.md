@@ -399,3 +399,66 @@ Never lose the human in the engineering.
 
 **The evidence gets the last vote.**
 
+---
+
+## 14. GitHub Implementation Integrity Verification
+
+**Test ID:** RUN_027
+**Status:** PASS
+**Verification Method:** SHA-256 comparison
+
+### GitHub Reference
+
+Repository: Wolverton77-sudo/YT6-Stability-Engine-MVP
+
+Branch: main
+
+File: test_027_submission_gate.py
+
+Commit: 37e52ad
+
+Parent Commit: d0d9a42
+
+### Verified SHA-256
+
+Local tested implementation:
+
+7EC685EA018F2886755CD482E3FEFD6B0871ECE3AE3279BA024FA0CEBDD7932B
+
+Downloaded GitHub Raw implementation:
+
+7EC685EA018F2886755CD482E3FEFD6B0871ECE3AE3279BA024FA0CEBDD7932B
+
+### Observed Results
+
+Local SHA-256: MATCH
+
+Downloaded GitHub SHA-256: MATCH
+
+Byte-for-byte equivalence: PASS
+
+### Engineering Conclusion
+
+The downloaded GitHub Raw implementation matches
+the locally tested RUN_027 Python script.
+
+Both files produced identical SHA-256 fingerprints.
+
+This establishes byte-for-byte equivalence
+for the compared files.
+
+It does not establish successful Evidence Agent
+integration or positive-path submission.
+
+### Outstanding Validation
+
+- Positive-path submission.
+- Complete Evidence Agent input acceptance.
+- Actual Evidence Agent execution.
+- End-to-end pipeline integration.
+
+**RUN_027 Overall Status: IN PROGRESS**
+
+Never lose the human in the engineering.
+
+**The evidence gets the last vote.**
