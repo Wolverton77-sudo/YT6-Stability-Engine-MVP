@@ -466,3 +466,68 @@ replaced by this proposed representation.
 
 **Scoring Contract Status: PROPOSED / NOT VALIDATED**
 
+---
+
+## 6. Versioned Evidence Agent Interface
+
+### 6.1 Purpose
+
+Define the proposed interface between the
+Contract Transformation Layer and Evidence Agent.
+
+The Evidence Agent is responsible for validating
+authorised evidence submissions.
+
+It must preserve original Runner and Reviewer
+artifacts without modification.
+
+This section does not authorise changes to
+the live Microsoft Foundry Evidence Agent.
+
+### 6.2 Existing V1 Input Requirements
+
+Evidence Agent V1 requires:
+
+- run_id
+- task_id
+- timestamp
+- runner_output
+- review_id
+- review_status
+- review_score
+- review_decision
+
+These requirements remain unchanged until
+an approved versioned contract replaces them.
+
+The Evidence Agent must reject submissions
+that do not satisfy its applicable contract.
+
+Missing information must not be fabricated.
+
+### 6.3 Proposed V2 Validation Requirements
+
+Before generating evidence, the Evidence Agent
+SHALL verify:
+
+1. Applicable submission contract version.
+2. Required-field presence and value validity.
+3. Alignment-schema compatibility.
+4. Evidence readiness.
+5. Source-artifact integrity.
+6. Run and Task identifier consistency.
+7. Reviewer decision eligibility.
+8. Traceability to original source records.
+
+Failure of any mandatory condition must prevent
+approved evidence generation.
+
+DEFER must not be treated as approval.
+
+Missing or non-computable values must not be
+replaced with fabricated information.
+
+**Section 6.3 Status: PROPOSED / NOT VALIDATED**
+
+
+
