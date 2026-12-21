@@ -214,5 +214,153 @@ architectural decision and validation.
 **Finding Status: CONFIRMED BY CONTRACT INSPECTION**
 
 **Positive-Path Submission: NOT DEMONSTRATED**
+---
 
+## 4. Versioned Runner Interface
+
+### 4.1 Purpose
+
+Define the proposed interface between the
+YT6 Benchmark Runner and downstream components.
+
+The interface must preserve execution evidence,
+identifiers and traceability.
+
+This section does not authorise changes to
+the live Microsoft Foundry Runner.
+
+### 4.2 Existing Canonical Runner Contract
+
+The existing V1 schema is:
+
+schemas/run_record.schema.json
+
+It requires six fields:
+
+- run_id
+- task_id
+- timestamp_utc
+- runner_version
+- execution_status
+- runner_output
+
+The existing schema specifies:
+
+additionalProperties: false
+
+### 4.3 Execution Status
+
+Permitted V1 execution_status values:
+
+- COMPLETE
+- FAILED
+- BLOCKED
+
+The Runner must not introduce PARTIAL
+without an approved schema revision.
+
+Execution status must remain separate
+from Reviewer decisions.
+
+### 4.4 Evidence Preservation
+
+The Runner SHALL:
+
+1. Preserve original benchmark prompts.
+2. Preserve execution order.
+3. Record actual model responses.
+4. Preserve Run and Task identifiers.
+5. Record the actual execution timestamp.
+6. Report missing execution information.
+7. Preserve historical execution artifacts.
+
+The Runner SHALL NOT:
+
+- Generate Reviewer conclusions.
+- Invent missing responses.
+- Fabricate timestamps.
+- Rewrite source evidence.
+- Claim successful Evidence Agent integration.
+
+### 4.5 Supplementary Execution Trace
+
+The existing canonical V1 schema does not
+permit additional undeclared fields.
+
+A separate execution trace is proposed
+for supplementary information such as:
+
+- Turn number.
+- Original prompt.
+- Observed response.
+- Execution notes.
+- Feedback identifier.
+- Applied benchmark configuration.
+- Execution trace references.
+
+The supplementary trace requires its own
+approved and versioned schema.
+
+### 4.6 Interface Validation
+
+Before a Runner record is accepted
+for downstream processing:
+
+1. Validate the canonical JSON structure.
+2. Verify required fields.
+3. Verify permitted execution status.
+4. Verify Run and Task identifiers.
+5. Preserve source integrity.
+6. Record validation deficiencies.
+
+Schema validation does not establish
+the factual accuracy of model-generated output.
+
+### 4.7 Current Validation Evidence
+
+TEST_021 demonstrated canonical Runner
+schema validation within the tested scope.
+
+Run ID:
+
+RUN_EA85C265
+
+Observed schema result:
+
+PASS
+
+Recorded Runner SHA-256:
+
+D9BCB30A17A20DE0B7C85594F88D2B21F8F9E67EFFEC5F7A9A0BFE8B6AC5510E
+
+This fingerprint identifies the previously
+tested source artifact.
+
+It does not establish universal Runner
+correctness or downstream integration.
+
+### 4.8 Outstanding Decisions
+
+- Approve the V2 Runner interface.
+- Define the supplementary execution-trace schema.
+- Define batch Run ID allocation.
+- Define stopping and retry conditions.
+- Validate V2 regression behaviour.
+- Authorise any future deployment.
+
+### 4.9 Engineering Status
+
+Runner V1 canonical validation:
+PASS FOR TESTED RECORD
+
+Runner V2 interface:
+PROPOSED / NOT VALIDATED
+
+Live Runner instruction changes:
+NOT AUTHORISED
+
+Actual Evidence Agent integration:
+PENDING
+
+**Section 4 Status: DRAFT / NOT VALIDATED**
 
