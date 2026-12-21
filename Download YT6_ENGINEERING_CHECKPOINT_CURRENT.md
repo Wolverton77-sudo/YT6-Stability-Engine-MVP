@@ -544,3 +544,84 @@ Missing evidence must remain missing.
 Never lose the human in the engineering.
 
 **The evidence gets the last vote.**
+
+---
+
+## ADR_001: Option C Architectural Decision Checkpoint
+
+### Document Identification
+
+Complete working draft:
+Download YT6_ADR_001_OPTION_C_CONTROLLED_CORRECTION.md
+
+Original incomplete document:
+YT6_ADR_001_OPTION_C_CONTROLLED_CORRECTION.md
+
+The original incomplete document is retained for
+historical traceability.
+
+The complete working draft contains Sections 1-19.
+
+### Architectural Decision
+
+Preferred direction:
+Option C - Contract Transformation Layer
+
+Proposed extension:
+Controlled Correction and Feedback
+
+Decision Status:
+PROPOSED / NOT YET VALIDATED
+
+Implementation Authorisation:
+NOT GRANTED
+
+### Evidence Supporting the Decision
+
+RUN_024:
+Reviewer-to-Evidence contract incompatibility documented.
+
+RUN_025:
+Initial compatibility simulation.
+
+RUN_026:
+Repeatability supported for tested inputs.
+
+RUN_027:
+Contract separation and controlled submission blocking
+demonstrated for tested artifacts.
+
+### Outstanding Decisions
+
+- Reviewer decision enumerations: UNRESOLVED
+- Non-computable score handling: PROPOSED
+- Timestamp standardisation: UNRESOLVED
+- Evidence submission contract: UNRESOLVED
+- Retry limits: UNRESOLVED
+- Positive-path validation: PENDING
+- Actual Evidence Agent integration: PENDING
+
+### Next Engineering Objective
+
+Review the complete ADR alongside the proposed
+Shared Agent Contract V2.
+
+Resolve contract decisions before modifying live
+Microsoft Foundry agent instructions.
+
+Preserve original evidence and historical records.
+
+### Checkpoint Status
+
+ADR_001:
+COMPLETE DRAFT PRESERVED
+
+Architecture:
+NOT YET VALIDATED
+
+RUN_027:
+IN PROGRESS
+
+Never lose the human in the engineering.
+
+The evidence gets the last vote.
