@@ -333,6 +333,294 @@ Missing information must remain missing.
 
 **Section 9 Status: PROPOSED / NOT VALIDATED**
 
+---
+
+## 10. Outstanding Decisions
+
+The following decisions remain unresolved:
+
+1. Submission Assembly Component schema.
+2. Submission identifier allocation.
+3. Accountable submission authorisation authority.
+4. Timestamp mapping approval.
+5. Reviewer decision eligibility rules.
+6. Non-computable score handling.
+7. Audit preservation routing.
+8. Retry and stopping conditions.
+9. Positive-path acceptance criteria.
+10. Actual Evidence Agent integration.
+
+These decisions require explicit review
+before implementation authorisation.
+
+No unresolved decision may be treated
+as an approved capability.
+
+**Section 10 Status: PROPOSED / NOT VALIDATED**
+
+---
+
+## 11. Acceptance Criteria
+
+Before implementation approval:
+
+1. Component responsibilities must be approved.
+2. Submission JSON Schema must be defined.
+3. Source provenance must be verifiable.
+4. Original artifacts must remain unchanged.
+5. Missing values must not be fabricated.
+6. DEFER must remain separate from approval.
+7. Negative-path tests must pass.
+8. Positive-path tests must pass.
+9. Submission authorisation must be independently verified.
+10. Evidence Agent acceptance must be tested.
+11. End-to-end traceability must be demonstrated.
+12. Regression results must be recorded.
+
+Passing a submission gate does not establish
+successful Evidence Agent integration.
+
+**Section 11 Status: PROPOSED / NOT VALIDATED**
+
+---
+
+## 12. Deployment Restriction
+
+This decision does not authorise changes to:
+
+- Live Microsoft Foundry agent instructions.
+- Existing V1 schemas.
+- Historical Runner records.
+- Historical Reviewer records.
+- Existing Evidence Agent requirements.
+
+Implementation requires:
+
+1. Explicit architectural approval.
+2. Approved versioned schemas.
+3. Controlled positive-path testing.
+4. Controlled negative-path testing.
+5. Source-integrity verification.
+6. Documented regression results.
+
+No live deployment is authorised
+by this draft.
+
+**Section 12 Status: PROPOSED / NOT VALIDATED**
+
+---
+
+## 13. Engineering Conclusion
+
+The proposed Evidence Submission Assembly
+Component separates record construction
+from compatibility assessment and
+submission authorisation.
+
+The Contract Transformation Layer remains
+responsible for compatibility assessment.
+
+The Evidence Agent remains responsible
+for independent validation and authorised
+evidence generation.
+
+Original Runner and Reviewer artifacts
+must remain unchanged.
+
+This proposal does not establish successful
+submission, evidence generation or
+end-to-end automation.
+
+Decision Status:
+PROPOSED / NOT VALIDATED
+
+Implementation Status:
+NOT AUTHORISED
+
+RUN_027 Status:
+IN PROGRESS
+
+**Section 13 Status: PROPOSED / NOT VALIDATED**
+
+---
+
+## 14. Proposed RACI Responsibility Matrix
+
+**Status: PROPOSED / NOT VALIDATED**
+
+### 14.1 Purpose
+
+Define responsibility and accountability
+for each stage of the YT6 evidence pipeline.
+
+Separate:
+
+- Benchmark execution.
+- Reviewer assessment.
+- Contract compatibility.
+- Submission record assembly.
+- Submission authorisation.
+- Evidence Agent processing.
+- Audit preservation.
+
+No component may authorise its own
+unsupported evidence.
+
+### 14.2 RACI Definitions
+
+R = Responsible
+Performs the activity.
+
+A = Accountable
+Owns the decision and its outcome.
+
+C = Consulted
+Provides relevant input.
+
+I = Informed
+Receives the recorded outcome.
+
+Each activity should have one
+designated accountable authority.
+
+**RACI Status: PROPOSED / NOT VALIDATED**
+
+### 14.3 Proposed RACI Responsibility Matrix
+
+RACI assignments below are proposed only.
+
+Abbreviations:
+
+RUN = Benchmark Runner
+REV = Evidence Reviewer
+CTL = Contract Transformation Layer
+ASM = Submission Assembly Component
+AUTH = Submission Authorisation Authority
+EVA = Evidence Agent
+AUD = Audit Preservation Component
+
+| Activity | RUN | REV | CTL | ASM | AUTH | EVA | AUD |
+|---|---|---|---|---|---|---|---|
+| Execute benchmark | R/A | I | I | I | I | I | I |
+| Produce Run Record | R/A | I | I | I | I | I | I |
+| Evaluate Runner evidence | C | R/A | I | I | I | I | I |
+| Produce Review Record | I | R/A | I | I | I | I | I |
+| Assess contract compatibility | C | C | R/A | I | I | I | I |
+| Report contract deficiencies | C | C | R/A | I | I | I | I |
+| Assemble submission record | C | C | C | R/A | I | I | I |
+| Verify submission eligibility | I | C | R | C | A | C | I |
+| Authorise submission | I | C | C | C | R/A | I | I |
+| Validate received submission | I | I | C | C | I | R/A | I |
+| Generate approved evidence | I | I | I | I | C | R/A | I |
+| Preserve deferred records | I | C | C | I | A | I | R |
+| Verify Evidence Index linkage | I | I | C | C | A | R | C |
+| Approve contract changes | C | C | C | C | R/A | C | C |
+
+
+### 14.4 Separation of Duties
+
+The Contract Transformation Layer
+assesses compatibility.
+
+The Evidence Submission Assembly Component
+constructs a separate submission record.
+
+The Submission Authorisation Authority
+determines whether submission is permitted.
+
+The Evidence Agent independently validates
+the received submission.
+
+The Audit Preservation Component retains
+non-approved outcomes where authorised.
+
+Assembly is not approval.
+
+Eligibility is not authorisation.
+
+Authorisation is not evidence generation.
+
+Evidence generation is not complete
+traceability verification.
+
+**Section 14.4 Status: PROPOSED / NOT VALIDATED**
+
+### 14.5 Human Accountability
+
+The Submission Authorisation Authority
+is a proposed governance role.
+
+Its implementation and delegation rules
+remain unresolved.
+
+Until an approved authorisation mechanism
+exists, submission approval must not
+be assumed.
+
+Human oversight must remain available for:
+
+- Unresolved ambiguity.
+- DEFER outcomes.
+- Architectural changes.
+- Repeated validation failures.
+- Unauthorised submission attempts.
+
+No automated component may assume
+human approval without recorded authority.
+
+**Section 14.5 Status: PROPOSED / NOT VALIDATED**
+
+### 14.6 Outstanding Governance Decisions
+
+The following decisions remain unresolved:
+
+1. Confirm accountable authorities.
+2. Approve component responsibility boundaries.
+3. Define submission authorisation credentials.
+4. Define Audit Preservation ownership.
+5. Define Evidence Index ownership.
+6. Establish human escalation procedures.
+7. Define retry and stopping limits.
+8. Validate separation of duties.
+9. Approve the final RACI matrix.
+
+No governance role may be treated as
+authorised solely because it appears
+in the proposed RACI matrix.
+
+**Section 14.6 Status: PROPOSED / NOT VALIDATED**
+
+### 14.7 Engineering Status
+
+RACI Matrix:
+PROPOSED / NOT VALIDATED
+
+Submission Assembly Component:
+NOT IMPLEMENTED
+
+Submission Authorisation Authority:
+NOT ASSIGNED
+
+Audit Preservation Component:
+DRAFT / NOT VALIDATED
+
+Evidence Index Ownership:
+UNRESOLVED
+
+Live Agent Modifications:
+NOT AUTHORISED
+
+Decision 005:
+PROPOSED / NOT VALIDATED
+
+RUN_027:
+IN PROGRESS
+
+**Section 14.7 Status: PROPOSED / NOT VALIDATED**
+
+Never lose the human in the engineering.
+
+The evidence gets the last vote.
 
 
 
