@@ -1,0 +1,180 @@
+{
+  "title": "YT6 Evidence Submission Contract V2 Test",
+  "description": "Experimental contract. Not authorised for live Evidence Agent processing.",
+  "type": "object",
+  "required": [
+    "contract_version",
+    "submission_id",
+    "run_id",
+    "task_id",
+    "review_id",
+    "timestamp",
+    "runner_output",
+    "review_status",
+    "review_decision",
+    "review_score",
+    "score_status",
+    "evidence_ready",
+    "source_integrity_verified",
+    "submission_authorised",
+    "authorisation_reference",
+    "source_runner_sha256",
+    "source_reviewer_sha256"
+  ],
+  "properties": {    "contract_version": {
+      "const": "V2_TEST"
+    },
+    "submission_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "run_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "task_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "review_id": {
+      "type": "string",
+      "minLength": 1
+    },
+        "timestamp": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "runner_output": {
+      "type": "string"
+    },
+    "review_status": {
+      "enum": ["COMPLETE", "PARTIAL", "BLOCKED"]
+    },
+    "review_decision": {
+      "enum": ["ACCEPT", "REJECT", "DEFER"]
+    },
+        "review_score": {
+      "type": ["number", "null"],
+      "minimum": 0,
+      "maximum": 100
+    },
+    "score_status": {
+      "enum": ["COMPUTED", "NOT_COMPUTABLE"]
+    },
+    "evidence_ready": {
+      "type": "boolean"
+    },
+    "source_integrity_verified": {
+      "type": "boolean"
+    },
+        "submission_authorised": {
+      "type": "boolean"
+    },
+    "authorisation_reference": {
+      "type": "string",
+      "minLength": 1
+    },
+    "source_runner_sha256": {
+      "type": "string",
+      "pattern": "^[a-fA-F0-9]{64}$"
+    },
+    "source_reviewer_sha256": {
+      "type": "string",
+      "pattern": "^[a-fA-F0-9]{64}$"
+    },
+        "timestamp_mapping": {
+      "type": "object",
+      "required": [
+        "source_field",
+        "target_field",
+        "source_value",
+        "mapping_version",
+        "mapping_authorisation_reference"
+      ],
+      "properties": {
+        "source_field": {
+          "const": "timestamp_utc"
+        },
+        "target_field": {
+          "const": "timestamp"
+        },
+                "source_value": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "mapping_version": {
+          "type": "string",
+          "minLength": 1
+        },
+        "mapping_authorisation_reference": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+    "allOf": [
+    {
+      "if": {
+        "properties": {
+          "score_status": {
+            "const": "NOT_COMPUTABLE"
+          }
+        },
+        "required": ["score_status"]
+      },
+      "then": {
+        "properties": {
+          "review_score": {
+            "type": "null"
+          }
+        }
+      }
+    },
+          {
+      "if": {
+        "properties": {
+          "score_status": {
+            "const": "COMPUTED"
+          }
+        },
+        "required": ["score_status"]
+      },
+      "then": {
+        "properties": {
+          "review_score": {
+            "type": "number"
+          }
+        }
+      }
+    },
+    { 
+     "if": {
+        "properties": {
+          "submission_authorised": {
+            "const": true
+          }
+        },
+        "required": ["submission_authorised"]
+      },
+      "then": {
+        "properties": {
+          "evidence_ready": {
+            "const": true
+          },
+          "source_integrity_verified": {
+            "const": true
+          },
+          "review_status": {
+            "const": "COMPLETE"
+          },
+          "review_decision": {
+            "const": "ACCEPT"
+          }
+        }
+      }
+    }
+        ],
+  "additionalProperties": false
+}
