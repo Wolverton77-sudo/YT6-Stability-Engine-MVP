@@ -1,0 +1,41 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "YT6 CR001-P003 Timestamp Provenance Rule V1",
+  "description": "Experimental rule. Not authorised for production.",
+  "type": "object",
+  "required": ["timestamp_origin"],
+  "properties": {
+    "timestamp_origin": {
+      "enum": ["DIRECT", "MAPPED", "UNKNOWN"]
+    },
+    "timestamp_mapping": {
+      "type": "object",
+      "minProperties": 1
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "timestamp_origin": {
+            "const": "MAPPED"
+          }
+        },
+        "required": ["timestamp_origin"]
+      },
+      "then": {
+        "required": ["timestamp_mapping"]
+      }
+    },
+    {
+      "not": {
+        "properties": {
+          "timestamp_origin": {
+            "const": "UNKNOWN"
+          }
+        },
+        "required": ["timestamp_origin"]
+      }
+    }
+  ]
+}
