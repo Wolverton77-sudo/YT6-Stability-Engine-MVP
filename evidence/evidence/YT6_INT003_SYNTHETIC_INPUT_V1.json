@@ -1,0 +1,20 @@
+{
+  "contract_version": "V2_TEST",
+  "submission_id": "SYNTHETIC_INT003_001",
+  "run_id": "SYNTHETIC_RUN_001",
+  "task_id": "SYNTHETIC_TASK_001",
+  "review_id": "SYNTHETIC_REVIEW_001",
+  "timestamp": "2026-12-22T12:00:00Z",
+  "timestamp_origin": "MAPPED",
+  "runner_output": "Synthetic test output. No real model execution.",
+  "review_status": "PARTIAL",
+  "review_decision": "DEFER",
+  "review_score": null,
+  "score_status": "NOT_COMPUTABLE",
+  "evidence_ready": false,
+  "source_integrity_verified": false,
+  "submission_authorised": false,
+  "authorisation_reference": "SYNTHETIC_NOT_AUTHORISED",
+  "source_runner_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "source_reviewer_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+}
