@@ -1,0 +1,123 @@
+{
+  "document_id": "YT6_AUTO003_SOURCE_BASELINE",
+  "version": "1.0",
+  "project": "YT6 Stability Engine MVP",
+  "organisation": "YT6 Clarity Systems Ltd",
+  "workstream": "YT6-AUTO-003",
+  "document_type": "SOURCE_PRESERVATION_BASELINE",
+  "status": "DRAFT",
+  "engineering_discipline": "STABILITY_FIRST",
+  "production_authorised": false,
+  "evidence_classification": "USER_REPORTED_POWERSHELL_OUTPUT",
+  "source_artifacts": [
+    {
+      "artifact_id": "AUTO002_V1_CONTROLLER",
+      "filename": "yt6_auto_002_readonly_controller_v1.py",
+      "sha256": "9CC772431129A6098E3E3370DCF59B45A66878A5E1D59304BCF148E668D06F94",
+      "hash_status": "RECORDED",
+      "execution_status": "EXECUTED_TWICE_REPORTED",
+      "preservation_required": true
+    },
+    {
+      "artifact_id": "AUTO002_V2_CONTROLLER",
+      "filename": "yt6_auto_002_persistent_controller_v2.py",
+      "sha256": "B61FE5276456801D247392192A80E145B26B82AFB01DBFBE1C6EA34506A46F30",
+      "hash_status": "RECORDED",
+      "execution_status": "EXECUTED_TWICE_REPORTED",
+      "preservation_required": true
+    },
+    {
+      "artifact_id": "TEST021_RUNNER_RECORD",
+      "filename": "artifacts/test_021/RUN_EA85C265/runner_record.json",
+      "sha256": "D9BCB30A17A20DE0B7C85594F88D2B21F8F9E67EFFEC5F7A9A0BFE8B6AC5510E",
+      "hash_status": "RECORDED_AND_MATCHED",
+      "run_id": "RUN_EA85C265",
+      "task_id": "TASK_TEST_021",
+      "preservation_required": true
+    },
+    {
+      "artifact_id": "TEST021_REVIEWER_V2_FIXTURE",
+      "filename": "artifacts/test_021/RUN_EA85C265/review_record_v2_test_fixture.json",
+      "sha256": "092A58E0D205144497DC5C7DB56B7E7B7C8B4E3023C3CF9AA2C709B04B903189",
+      "hash_status": "RECORDED_AND_MATCHED",
+      "run_id": "RUN_EA85C265",
+      "task_id": "TASK_TEST_021",
+      "review_status": "PARTIAL",
+      "review_decision": "DEFER",
+      "review_score": null,
+      "score_status": "NOT_COMPUTABLE",
+      "preservation_required": true
+    },
+    {
+      "artifact_id": "TEST029_SOURCE_INTEGRITY_GATE",
+      "filename": "test_029_source_integrity_gate.py",
+      "sha256": "652852E8F9744E85F7F52683C88BEC33C7116395CF2742C70CDDD612A9A2D063",
+      "hash_status": "BACKUP_MATCH_REPORTED",
+      "backup_filename": "test_029_source_integrity_gate_backup.py",
+      "preservation_required": true
+    },
+    {
+      "artifact_id": "TEST030_SOURCE_INTEGRITY_CROSSCHECK",
+      "filename": "test_030_source_integrity_crosscheck.py",
+      "sha256": null,
+      "hash_status": "PENDING",
+      "execution_status": "NEGATIVE_TEST_COMPLETED_REPORTED",
+      "preservation_required": true
+    }
+  ],
+  "persistent_reports": {
+    "controller": "YT6_AUTO_002_PERSISTENT_V2",
+    "reported_count": 2,
+    "reports": [
+      {
+        "assessment_id": "AUTO002_7261D8BD123A",
+        "relative_path": "artifacts/auto_002_reports/AUTO002_7261D8BD123A/assessment_report.json",
+        "file_size_bytes": 1430,
+        "json_parse_status": "PASS_REPORTED",
+        "evidence_assessment_ready": true,
+        "submission_allowed": false,
+        "sha256": null
+      },
+      {
+        "assessment_id": "AUTO002_EB2B8AA91584",
+        "relative_path": "artifacts/auto_002_reports/AUTO002_EB2B8AA91584/assessment_report.json",
+        "file_size_bytes": 1430,
+        "json_parse_status": "PASS_REPORTED",
+        "evidence_assessment_ready": true,
+        "submission_allowed": false,
+        "sha256": null
+      }
+    ]
+  },
+  "integration_baseline": {
+    "runner_reviewer_run_id_match": true,
+    "runner_reviewer_task_id_match": true,
+    "runner_reference_hash_match": true,
+    "reviewer_reference_hash_match": true,
+    "review_decision": "DEFER",
+    "score_status": "NOT_COMPUTABLE",
+    "evidence_agent_integration": "NOT_DEMONSTRATED",
+    "three_agent_automation": "NOT_DEMONSTRATED"
+  },
+  "unresolved_engineering": {
+    "CR-001": "NOT_APPROVED",
+    "CR-002": "IN_REVIEW",
+    "CR-003": "NOT_PRODUCTION_APPROVED",
+    "RUN_027": "IN_PROGRESS",
+    "shared_agent_contract_v2": "DRAFT_NOT_VALIDATED",
+    "production_authorisation": "NOT_GRANTED"
+  },
+  "preservation_rules": {
+    "modify_historical_artifacts": false,
+    "overwrite_existing_evidence": false,
+    "unique_execution_directories_required": true,
+    "independent_authorisation_required": true,
+    "missing_evidence_must_not_be_reconstructed": true
+  },
+  "next_milestone": {
+    "id": "AUTO003-T001",
+    "description": "Controlled replay of preserved Runner and Reviewer evidence",
+    "status": "PROPOSED_NOT_EXECUTED",
+    "expected_submission_allowed": false
+  }
+}
