@@ -221,3 +221,40 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# YT6 PRIVATE DATA AND LOCAL SECURITY
+# Version 1.0
+
+# Environment configuration
+.env.*
+!.env.example
+
+# Azure local authentication
+.azure/
+
+# Private keys and certificates
+*.pem
+*.key
+*.p12
+*.pfx
+
+# Copilot conversation exports
+copilot-chat-activity*.csv
+
+# Private Life Box records
+lifebox-private/
+personal-recovery/
+private-memories/
+
+# Raw local experimental evidence
+artifacts/
+local-evidence/
+private-evidence/
+
+# Temporary backups
+*.tmp
+*.bak
+*.old
+
+
+
