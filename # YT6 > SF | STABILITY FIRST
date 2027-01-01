@@ -1,0 +1,79 @@
+# YT6 > SF | STABILITY FIRST
+
+## AUTOMATED EVIDENCE CONTINUITY REPORT
+
+Comparison ID:
+Generated UTC:
+Source Run IDs:
+Controller version:
+Overall decision:
+
+### 1. Human Objective X
+
+State the original engineering objective.
+
+### 2. Source Evidence
+
+Run IDs:
+Task IDs:
+Evidence directories:
+Required artefacts:
+
+### 3. Integrity Assessment
+
+Files examined:
+Fingerprints matched:
+Missing files:
+Unexpected differences:
+
+### 4. Cross-Run Results
+
+Runner status:
+Reviewer decisions:
+Evidence readiness:
+Submission authorisation:
+Identifier consistency:
+
+### 5. Negative Findings
+
+Finding ID:
+Source reference:
+Observed problem:
+Verification status:
+Current classification:
+
+### 6. B1-C1-A1 Classification
+
+B1:
+Original evidence preserved.
+
+C1:
+Processed failures and unresolved findings.
+
+A1:
+Evidence-qualified conclusions.
+
+### 7. Limitations
+
+List what the comparison cannot establish.
+
+### 8. PASS / HOLD / FAIL
+
+Decision:
+Supporting evidence:
+Outstanding conditions:
+
+### 9. Human Approval
+
+Approval required:
+Approval status:
+Authorising operator:
+
+### 10. Next Justified Action
+
+One specific engineering action.
+
+Production authorisation: NOT GRANTED.
+
+Never lose the human in the engineering.
+The evidence gets the last vote.
