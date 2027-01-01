@@ -1,0 +1,300 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:yt6:auto001:comparison:v1",
+  "title": "YT6 AUTO-001 Evidence Continuity Comparison",
+  "description": "Read-only evidence verification and cross-run comparison.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "report_type",
+    "comparison_id",
+    "classification",
+    "execution_mode",
+    "generated_utc",
+    "objective_x",
+    "source_run_ids",
+    "source_evidence",
+    "validation_results",
+    "cross_run_comparison",
+    "negative_findings",
+    "unresolved_conditions",
+    "readiness_decision",
+    "engineering_readiness",
+    "human_approval",
+    "production_authorised",
+    "limitations"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1.0"
+    },
+    "report_type": {
+      "const": "YT6_EVIDENCE_CONTINUITY"
+    },
+    "comparison_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "classification": {
+      "const": "EXPERIMENTAL"
+    },
+    "execution_mode": {
+      "const": "READ_ONLY_NON_LIVE"
+    },
+    "generated_utc": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "objective_x": {
+      "type": "string",
+      "minLength": 1
+    },
+    "source_run_ids": {
+      "type": "array",
+      "minItems": 2,
+      "uniqueItems": true,
+      "items": {
+        "$ref": "#/$defs/run_id"
+      }
+    },
+    "source_evidence": {
+      "type": "array",
+      "minItems": 2,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "run_id",
+          "task_id",
+          "artifacts"
+        ],
+        "properties": {
+          "run_id": {
+            "$ref": "#/$defs/run_id"
+          },
+          "task_id": {
+            "type": ["string", "null"]
+          },
+          "artifacts": {
+            "type": "array",
+            "minItems": 4,
+            "maxItems": 4,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "filename",
+                "path",
+                "expected_sha256",
+                "actual_sha256",
+                "integrity_match"
+              ],
+              "properties": {
+                "filename": {
+                  "enum": [
+                    "runner_record.json",
+                    "scenario_record.json",
+                    "review_record_int004_t005.json",
+                    "evidence_record_int004_t006.json"
+                  ]
+                },
+                "path": {
+                  "type": ["string", "null"]
+                },
+                "expected_sha256": {
+                  "$ref": "#/$defs/nullable_sha256"
+                },
+                "actual_sha256": {
+                  "$ref": "#/$defs/nullable_sha256"
+                },
+                "integrity_match": {
+                  "$ref": "#/$defs/check_result"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "validation_results": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "all_required_files_present",
+        "all_fingerprints_match",
+        "run_ids_consistent",
+        "task_ids_consistent",
+        "review_ids_consistent",
+        "schemas_valid",
+        "governance_restrictions_preserved",
+        "historical_evidence_unchanged"
+      ],
+      "properties": {
+        "all_required_files_present": {
+          "$ref": "#/$defs/check_result"
+        },
+        "all_fingerprints_match": {
+          "$ref": "#/$defs/check_result"
+        },
+        "run_ids_consistent": {
+          "$ref": "#/$defs/check_result"
+        },
+        "task_ids_consistent": {
+          "$ref": "#/$defs/check_result"
+        },
+        "review_ids_consistent": {
+          "$ref": "#/$defs/check_result"
+        },
+        "schemas_valid": {
+          "$ref": "#/$defs/check_result"
+        },
+        "governance_restrictions_preserved": {
+          "$ref": "#/$defs/check_result"
+        },
+        "historical_evidence_unchanged": {
+          "$ref": "#/$defs/check_result"
+        }
+      }
+    },
+    "cross_run_comparison": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "runner_execution_consistent",
+        "reviewer_decisions_consistent",
+        "evidence_readiness_consistent",
+        "submission_authorisation_consistent",
+        "expected_differences",
+        "unexpected_differences"
+      ],
+      "properties": {
+        "runner_execution_consistent": {
+          "$ref": "#/$defs/check_result"
+        },
+        "reviewer_decisions_consistent": {
+          "$ref": "#/$defs/check_result"
+        },
+        "evidence_readiness_consistent": {
+          "$ref": "#/$defs/check_result"
+        },
+        "submission_authorisation_consistent": {
+          "$ref": "#/$defs/check_result"
+        },
+        "expected_differences": {
+          "$ref": "#/$defs/text_list"
+        },
+        "unexpected_differences": {
+          "$ref": "#/$defs/text_list"
+        }
+      }
+    },
+    "negative_findings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "finding_id",
+          "source_reference",
+          "description",
+          "status"
+        ],
+        "properties": {
+          "finding_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "source_reference": {
+            "type": "string",
+            "minLength": 1
+          },
+          "description": {
+            "type": "string",
+            "minLength": 1
+          },
+          "status": {
+            "enum": [
+              "OPEN",
+              "RESOLVED",
+              "UNVERIFIED",
+              "CONTRADICTED"
+            ]
+          }
+        }
+      }
+    },
+    "unresolved_conditions": {
+      "$ref": "#/$defs/text_list"
+    },
+    "readiness_decision": {
+      "$ref": "#/$defs/decision"
+    },
+    "engineering_readiness": {
+      "$ref": "#/$defs/decision"
+    },
+    "human_approval": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "required",
+        "status",
+        "approved_by",
+        "approved_utc"
+      ],
+      "properties": {
+        "required": {
+          "const": true
+        },
+        "status": {
+          "enum": [
+            "PENDING",
+            "APPROVED",
+            "REJECTED"
+          ]
+        },
+        "approved_by": {
+          "type": ["string", "null"]
+        },
+        "approved_utc": {
+          "type": ["string", "null"],
+          "format": "date-time"
+        }
+      }
+    },
+    "production_authorised": {
+      "const": false
+    },
+    "limitations": {
+      "$ref": "#/$defs/text_list"
+    }
+  },
+  "$defs": {
+    "run_id": {
+      "type": "string",
+      "pattern": "^RUN_[A-Za-z0-9_-]+$"
+    },
+    "nullable_sha256": {
+      "type": ["string", "null"],
+      "pattern": "^[A-Fa-f0-9]{64}$"
+    },
+    "check_result": {
+      "type": ["boolean", "null"]
+    },
+    "decision": {
+      "enum": [
+        "PASS",
+        "PARTIAL",
+        "HOLD",
+        "FAIL"
+      ]
+    },
+    "text_list": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    }
+  }
+}
